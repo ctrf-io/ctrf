@@ -20,10 +20,14 @@ jobs:
         uses: sourcemeta/jsonschema@v14.4.0
 
       - name: Run format validation
-        run: jsonschema fmt schema/ctrf.schema.json --check
+        run: |
+          jsonschema fmt schema/ctrf.schema.json --check
+          jsonschema fmt schema/ctrf-stream-event.schema.json --check
 
       - name: Run schema linting
-        run: jsonschema lint schema/ctrf.schema.json --exclude top_level_examples
+        run: |
+          jsonschema lint schema/ctrf.schema.json --exclude top_level_examples
+          jsonschema lint schema/ctrf-stream-event.schema.json --exclude top_level_examples
 
       - name: Run conformance tests (normative)
         run: jsonschema test tests/normative --json > ctrf-normative.json
@@ -32,8 +36,20 @@ jobs:
         run: jsonschema test tests/informative --json > ctrf-informative.json
         continue-on-error: true
 
+      - name: Run CTRF Stream event tests
+        run: jsonschema test tests/stream
+
       - name: Validate example documents
         run: jsonschema validate schema/ctrf.schema.json examples/*.json
+
+      - name: Validate CTRF Stream example records
+        run: |
+          for stream_file in examples/stream/*.jsonl; do
+            while IFS= read -r event_line || [ -n "$event_line" ]; do
+              printf '%s\n' "$event_line" |
+                jsonschema validate schema/ctrf-stream-event.schema.json /dev/stdin
+            done < "$stream_file"
+          done
 
       - name: Publish Conformance Test Results
         uses: ctrf-io/github-test-reporter@v1

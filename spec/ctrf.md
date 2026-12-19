@@ -2,10 +2,11 @@
 
 ## Common Test Report Format
 
-**Version:** 0.3.0
+**Version:** 0.4.0
+
 (This version corresponds directly to the CTRF `specVersion` field.)
 
-**Date:** 2026-11-21
+**Date:** 2026-12-19
 
 **Status:** Working Draft
 
@@ -1671,6 +1672,16 @@ The outcome of this attempt.
 `status` MUST be present.  
 It MUST be one of the following values: `passed`, `failed`, `skipped`, `pending`, or `other`.
 
+### 11.3.1. `rawStatus`
+
+**Description:**
+The original status reported by the source tool before normalization, as defined
+for [Test.rawStatus](#916-rawstatus), for this earlier attempt.
+
+**Requirements:**
+`rawStatus` is OPTIONAL.
+If present, it MUST be a string. It does not replace the normalized `status`.
+
 ### 11.4. `duration`
 
 **Description:**  
@@ -2355,7 +2366,13 @@ See Appendix D.8 for a merged report whose provenance references both retained s
 
 CTRF follows **Semantic Versioning**.
 
-This document defines CTRF version `0.3.0`.
+Core and the [Stream companion](ctrf-stream.md) share one release version. Their
+documents and schemas remain separate; within a release, Core `specVersion` and
+Stream `streamVersion` MUST match. Changes to either contract produce a shared
+release, and compatibility assessment MUST consider both contracts. Stream first ships in the shared
+0.4.0 release.
+
+This document defines CTRF version `0.4.0`.
 
 Before CTRF `1.0.0`:
 
@@ -2842,6 +2859,10 @@ to this specification.
                         "pending",
                         "other"
                       ]
+                    },
+                    "rawStatus": {
+                      "description": "Original status from source tool before normalization",
+                      "type": "string"
                     },
                     "duration": {
                       "description": "Attempt execution time (milliseconds)",
@@ -3527,7 +3548,7 @@ It includes:
 ```json title="Minimal CTRF document"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "results": {
     "tool": {
       "name": "example-runner"
@@ -3569,49 +3590,57 @@ It includes:
 ```json title="CTRF document with retries"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "results": {
     "tool": {
       "name": "example-runner",
-      "version": "2.1.0"
+      "version": "1.0.0"
     },
     "summary": {
       "tests": 2,
       "passed": 2,
       "failed": 0,
-      "skipped": 0,
       "pending": 0,
+      "skipped": 0,
       "other": 0,
       "flaky": 1,
-      "start": 1700000000000,
-      "stop": 1700000003000
+      "start": 1609459200000,
+      "stop": 1609459210000
     },
     "tests": [
       {
-        "name": "retries then passes",
+        "name": "stable test",
         "status": "passed",
-        "duration": 900,
-        "retries": 1,
+        "duration": 150
+      },
+      {
+        "name": "flaky test",
+        "status": "passed",
+        "duration": 140,
         "flaky": true,
+        "retries": 2,
         "retryAttempts": [
           {
             "attempt": 1,
             "status": "failed",
-            "duration": 900,
+            "duration": 120,
             "message": "Service should be ready",
             "assertionFailures": [
               {
                 "expected": "ready",
                 "actual": "starting"
               }
-            ]
+            ],
+            "rawStatus": "FAIL"
+          },
+          {
+            "attempt": 2,
+            "status": "failed",
+            "duration": 130,
+            "message": "Connection timeout",
+            "rawStatus": "TIMED_OUT"
           }
         ]
-      },
-      {
-        "name": "passes without retry",
-        "status": "passed",
-        "duration": 500
       }
     ],
     "errors": [
@@ -3638,7 +3667,7 @@ It includes:
 ```json title="CTRF document with diagnostics"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "results": {
     "tool": {
       "name": "example-runner",
@@ -3708,7 +3737,7 @@ It includes:
 ```json title="CTRF document with insights and baseline"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "reportId": "7c4e1c20-7c89-4f30-9b52-1f6f9d6b8f21",
   "results": {
     "tool": {
@@ -3813,9 +3842,9 @@ It includes:
 ```json title="Comprehensive CTRF document"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "reportId": "9d2c6a10-3f7a-4e22-9a8f-1a2b3c4d5e6f",
-  "runId": "run-20251124-e2e-staging",
+  "runId": "run-2025-11-24-pr-123",
   "timestamp": "2025-11-24T12:00:00Z",
   "generatedBy": "example-ci",
   "extra": {
@@ -3827,10 +3856,14 @@ It includes:
   "results": {
     "tool": {
       "name": "example-runner",
-      "version": "5.0.0",
+      "version": "3.5.0",
       "extra": {
         "myorg.ci": {
-          "parallel": true
+          "plugins": [
+            "retry",
+            "screenshots",
+            "video"
+          ]
         }
       }
     },
@@ -3838,116 +3871,224 @@ It includes:
       "tests": 3,
       "passed": 2,
       "failed": 1,
-      "skipped": 0,
       "pending": 0,
+      "skipped": 0,
       "other": 0,
       "flaky": 1,
-      "suites": 1,
-      "start": 1700000300000,
-      "stop": 1700000312000,
-      "duration": 12000,
-      "extra": {
-        "myorg.ci": {
-          "reportedBy": "summary-module"
-        }
-      }
+      "suites": 2,
+      "start": 1609459200000,
+      "stop": 1609459220000,
+      "duration": 20000
     },
     "tests": [
       {
-        "id": "c6c9f8c0-8b5e-5f7a-9e2d-3c91f8a7d7c1",
-        "testId": "c6c9f8c0-8b5e-5f7a-9e2d-3c91f8a7d7c1",
-        "executionId": "a1b2c3d4-1111-4000-a000-000000000001",
-        "attemptId": "f1e2d3c4-2222-4000-b000-000000000002",
-        "name": "user can log in",
-        "suite": ["auth", "login"],
-        "filePath": "tests/auth/login.test.js",
-        "tags": ["smoke", "authentication"],
-        "labels": {
-          "priority": "high",
-          "owners": ["qa", "platform"],
-          "category": ["smoke", "staging"]
-        },
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "testId": "auth-login-user-can-login",
+        "executionId": "2cf7e0b4-ea0c-4ef4-a18a-b9d6f6f0e100",
+        "name": "user can login",
         "status": "passed",
-        "duration": 1500,
-        "retries": 1,
+        "duration": 3500,
+        "start": 1609459200000,
+        "stop": 1609459203500,
+        "suite": [
+          "Authentication",
+          "Login"
+        ],
+        "type": "e2e",
+        "tags": [
+          "smoke",
+          "critical"
+        ],
+        "labels": {
+          "priority": "P1",
+          "severity": 2,
+          "automated": true,
+          "externalId": 45678,
+          "owners": [
+            "qa",
+            "platform"
+          ],
+          "category": [
+            "smoke",
+            "staging"
+          ]
+        },
+        "filePath": "tests/auth/login.test.js",
+        "browser": "chromium",
+        "threadId": "worker-1",
+        "insights": {
+          "passRate": {
+            "current": 1.0,
+            "baseline": 0.95,
+            "change": 0.05
+          },
+          "averageTestDuration": {
+            "current": 3500,
+            "baseline": 3200,
+            "change": 300
+          },
+          "executedInRuns": 15
+        }
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440001",
+        "testId": "checkout-user-can-checkout",
+        "executionId": "2cf7e0b4-ea0c-4ef4-a18a-b9d6f6f0e101",
+        "attemptId": "48c3f90b-95a9-4c13-a42f-0888bb0b1002",
+        "name": "user can checkout",
+        "status": "passed",
+        "duration": 5200,
+        "start": 1609459208700,
+        "stop": 1609459213900,
+        "suite": [
+          "Checkout"
+        ],
+        "type": "e2e",
+        "tags": [
+          "smoke"
+        ],
+        "labels": {
+          "priority": "P2",
+          "severity": 3,
+          "automated": true,
+          "externalId": 45679
+        },
+        "filePath": "tests/checkout/checkout.test.js",
+        "browser": "chromium",
+        "threadId": "worker-2",
         "flaky": true,
+        "retries": 1,
         "retryAttempts": [
           {
             "attempt": 1,
-            "attemptId": "f1e2d3c4-2222-4000-b000-000000000001",
+            "attemptId": "48c3f90b-95a9-4c13-a42f-0888bb0b1001",
             "status": "failed",
-            "duration": 1500,
-            "message": "Timeout waiting for response",
-            "stdout": ["Submitting login form"],
-            "stderr": ["Request timed out"],
-            "threadId": "worker-1"
+            "duration": 5100,
+            "start": 1609459203500,
+            "stop": 1609459208600,
+            "threadId": "worker-1",
+            "message": "Payment gateway timeout",
+            "trace": "Error: Payment gateway timeout\n    at processPayment (payment.js:23:10)",
+            "attachments": [
+              {
+                "attachmentId": "72d531af-9d77-4f3b-bf67-0d8ec26c2001",
+                "name": "attempt-1-screenshot.png",
+                "contentType": "image/png",
+                "path": "/artifacts/retry-1.png"
+              }
+            ],
+            "rawStatus": "TIMED_OUT"
           }
         ],
-        "stdout": ["Test completed successfully"],
-        "threadId": "worker-2",
         "insights": {
           "passRate": {
-            "current": 0.9,
-            "baseline": 0.8,
+            "current": 1.0,
+            "baseline": 0.9,
             "change": 0.1
           },
           "flakyRate": {
-            "current": 0.2
+            "current": 0.2,
+            "baseline": 0.3,
+            "change": -0.1
           },
-          "executedInRuns": 10
+          "executedInRuns": 15
         }
       },
       {
-        "id": "1e2d4a40-92a4-5d3f-9e3d-3a77fbc2c123",
-        "testId": "1e2d4a40-92a4-5d3f-9e3d-3a77fbc2c123",
-        "executionId": "a1b2c3d4-1111-4000-a000-000000000002",
-        "name": "invalid login is rejected",
-        "suite": ["auth", "login"],
-        "filePath": "tests/auth/login.test.js",
+        "id": "550e8400-e29b-41d4-a716-446655440002",
+        "testId": "admin-dashboard-loads",
+        "executionId": "2cf7e0b4-ea0c-4ef4-a18a-b9d6f6f0e102",
+        "name": "admin dashboard loads",
         "status": "failed",
-        "duration": 4000,
-        "message": "Two login assertions failed",
-        "trace": "AssertionError: Two login assertions failed\n  at login.test.js:42",
+        "duration": 8000,
+        "start": 1609459213900,
+        "stop": 1609459221900,
+        "suite": [
+          "Admin",
+          "Dashboard"
+        ],
+        "type": "e2e",
+        "tags": [
+          "regression"
+        ],
+        "labels": {
+          "priority": "P3",
+          "severity": 2,
+          "automated": true,
+          "externalId": 45677
+        },
+        "filePath": "tests/admin/dashboard.test.js",
+        "line": 42,
+        "browser": "chromium",
+        "threadId": "worker-1",
+        "message": "Two dashboard assertions failed",
+        "trace": "Error: Two dashboard assertions failed\n    at Object.<anonymous> (dashboard.test.js:42:5)",
         "assertionFailures": [
           {
-            "message": "Error message should be visible",
-            "trace": "AssertionError: error message missing\n  at login.test.js:42",
+            "message": "Metrics should be visible",
+            "trace": "Error: Metrics should be visible\n    at dashboard.test.js:42:5",
             "expected": "visible",
             "actual": "hidden"
           },
           {
-            "message": "Login form should remain visible",
-            "expected": "visible",
-            "actual": "hidden"
+            "message": "Dashboard title should match",
+            "trace": "Error: Dashboard title should match\n    at dashboard.test.js:43:5",
+            "expected": "Dashboard",
+            "actual": "Loading"
           }
         ],
-        "stdout": ["Submitting invalid credentials"],
-        "stderr": ["Validation error"],
-        "screenshot": "iVBORw0KGgoAAAANSUhEUgAAAAUA",
+        "snippet": "await expect.soft(page.locator('.dashboard-metrics')).toBeVisible();\nawait expect.soft(page.locator('.dashboard-title')).toHaveText('Dashboard');",
+        "screenshot": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        "stdout": [
+          "Loading admin dashboard",
+          "Checking authentication"
+        ],
+        "stderr": [
+          "Warning: Slow network detected",
+          "Error: Timeout waiting for .dashboard-metrics"
+        ],
         "attachments": [
           {
-            "attachmentId": "b3c4d5e6-3333-4000-c000-000000000001",
-            "name": "browser-log.txt",
-            "contentType": "text/plain",
-            "path": "artifacts/browser-log.txt"
+            "attachmentId": "72d531af-9d77-4f3b-bf67-0d8ec26c2002",
+            "name": "failure-screenshot.png",
+            "contentType": "image/png",
+            "path": "/artifacts/screenshots/admin-dashboard-fail.png"
+          },
+          {
+            "attachmentId": "72d531af-9d77-4f3b-bf67-0d8ec26c2003",
+            "name": "trace.zip",
+            "contentType": "application/zip",
+            "path": "/artifacts/traces/admin-dashboard.trace.zip"
+          },
+          {
+            "attachmentId": "72d531af-9d77-4f3b-bf67-0d8ec26c2004",
+            "name": "video.webm",
+            "contentType": "video/webm",
+            "path": "/artifacts/videos/admin-dashboard.webm"
+          }
+        ],
+        "parameters": {
+          "userRole": "admin",
+          "environment": "staging"
+        },
+        "steps": [
+          {
+            "name": "Navigate to dashboard",
+            "status": "passed"
+          },
+          {
+            "name": "Wait for metrics",
+            "status": "failed"
           }
         ],
         "insights": {
-          "failRate": {
-            "current": 0.3,
-            "baseline": 0.1,
-            "change": 0.2
+          "passRate": {
+            "current": 0.0,
+            "baseline": 0.8,
+            "change": -0.8
           },
-          "averageTestDuration": {
-            "current": 3800
-          },
-          "executedInRuns": 10
+          "executedInRuns": 15
         }
-      },
-      {
-        "name": "health check endpoint",
-        "status": "passed",
-        "duration": 500
       }
     ],
     "errors": [
@@ -3957,58 +4098,81 @@ It includes:
       }
     ],
     "environment": {
-      "reportName": "E2E Tests",
+      "reportName": "PR #123 E2E Tests",
       "appName": "example-app",
-      "appVersion": "1.12.0",
-      "buildId": "build-9876",
-      "buildName": "CI Build",
-      "buildNumber": 9876,
-      "buildUrl": "https://ci.example.com/builds/9876",
-      "repositoryName": "example-repo",
-      "repositoryUrl": "https://github.com/example/example-repo",
-      "commit": "abc123def",
-      "branchName": "feature/login",
-      "osPlatform": "linux",
-      "osRelease": "ubuntu",
-      "osVersion": "22.04",
-      "testEnvironment": "staging",
+      "appVersion": "2.5.0",
+      "buildId": "build-456",
+      "buildName": "PR #123",
+      "buildNumber": 456,
+      "buildUrl": "https://ci.example.com/builds/456",
+      "repositoryName": "example-app",
+      "repositoryUrl": "https://github.com/example/example-app",
+      "commit": "a1b2c3d4e5f6",
+      "branchName": "feature/new-dashboard",
       "shardId": "shard-1",
+      "osPlatform": "linux",
+      "osRelease": "5.10.0",
+      "osVersion": "Ubuntu 20.04",
+      "testEnvironment": "staging",
       "healthy": false,
       "extra": {
         "myorg.ci": {
-          "container": "node:18"
+          "nodeVersion": "18.0.0",
+          "region": "us-west-2"
         }
       }
     },
     "extra": {
       "myorg.ci": {
-        "runShard": 1
+        "shardIndex": 1,
+        "totalShards": 4
       }
     }
   },
   "insights": {
     "passRate": {
-      "current": 0.66,
-      "baseline": 0.8,
-      "change": -0.14
+      "current": 0.67,
+      "baseline": 0.85,
+      "change": -0.18
+    },
+    "failRate": {
+      "current": 0.33,
+      "baseline": 0.15,
+      "change": 0.18
     },
     "flakyRate": {
-      "current": 0.33
+      "current": 0.33,
+      "baseline": 0.2,
+      "change": 0.13
     },
     "averageRunDuration": {
-      "current": 12000,
-      "baseline": 10000,
+      "current": 20000,
+      "baseline": 18000,
       "change": 2000
+    },
+    "p95RunDuration": {
+      "current": 22000,
+      "baseline": 20000,
+      "change": 2000
+    },
+    "averageTestDuration": {
+      "current": 5567,
+      "baseline": 5100,
+      "change": 467
     },
     "runsAnalyzed": 10
   },
   "baseline": {
     "reportId": "2f8c9a90-3e1a-4c3d-9b3a-8f0a9c123456",
-    "source": "main branch - last stable build",
-    "buildNumber": 9800,
+    "timestamp": "2025-11-23T12:00:00Z",
+    "source": "main",
+    "buildNumber": 442,
+    "buildName": "Nightly Build",
+    "buildUrl": "https://ci.example.com/builds/442",
+    "commit": "f6e5d4c3b2a1",
     "extra": {
       "myorg.ci": {
-        "note": "Release candidate baseline"
+        "branch": "main"
       }
     }
   }
@@ -4029,7 +4193,7 @@ The `ctrf.` and `ctrf/` namespace prefixes are reserved for CTRF-defined extensi
 ```json title="CTRF document with namespaced extra objects"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "extra": {
     "myorg.ci": {
       "pipeline": {
@@ -4111,7 +4275,7 @@ This example matches `examples/parameterized-cases.json`.
 ```json title="Parameterized test cases"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "runId": "example-parameterized-run",
   "results": {
     "tool": {
@@ -4175,7 +4339,7 @@ Each block below matches its named standalone example.
 ```json title="Initial process report"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "reportId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
   "runId": "coordinated-example-run",
   "results": {
@@ -4224,7 +4388,7 @@ Each block below matches its named standalone example.
 ```json title="Retry process report"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "reportId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
   "runId": "coordinated-example-run",
   "results": {
@@ -4262,7 +4426,7 @@ Each block below matches its named standalone example.
 ```json title="Merged coordinated retry report"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "reportId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
   "runId": "coordinated-example-run",
   "results": {

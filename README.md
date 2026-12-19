@@ -6,6 +6,8 @@ CTRF provides a unified JSON format for test outcomes that works across all lang
 
 By standardizing the output of test execution, it enables results to be shared, validated, aggregated, and analyzed consistently across tools and platforms.
 
+> This branch prepares the unreleased 0.4.0 specification. Published v0.3.0 is unchanged.
+
 ## Project Status
 
 > The CTRF specification is ready for use.
@@ -40,6 +42,16 @@ The JSON Schema is normative and used for validation.
 The specification is defined in [`spec/ctrf.md`](spec/ctrf.md).
 
 The written specification defines the semantics and rules.
+
+## CTRF Stream
+
+CTRF Stream is an optional companion to the final CTRF JSON report. It uses
+JSON Lines to describe test execution as it happens, before the final report
+is available. The companion specification is unreleased in 0.4.0.
+
+- [CTRF Stream specification](spec/ctrf-stream.md)
+- [CTRF Stream event schema](schema/ctrf-stream-event.schema.json)
+- [Example streams](examples/stream/)
 
 ## Versioning
 

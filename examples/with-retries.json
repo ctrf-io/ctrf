@@ -1,6 +1,6 @@
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "results": {
     "tool": {
       "name": "example-runner",
@@ -40,13 +40,15 @@
                 "expected": "ready",
                 "actual": "starting"
               }
-            ]
+            ],
+            "rawStatus": "FAIL"
           },
           {
             "attempt": 2,
             "status": "failed",
             "duration": 130,
-            "message": "Connection timeout"
+            "message": "Connection timeout",
+            "rawStatus": "TIMED_OUT"
           }
         ]
       }
