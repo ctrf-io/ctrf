@@ -1,5 +1,5 @@
-{"event":"stream.started","timestamp":"2023-11-14T22:13:20.100Z","runId":"example-sharded-run","streamVersion":"0.4.0","tool":{"name":"example-runner"},"environment":{"shardId":"shard-b"},"start":1700000000100}
-{"event":"attempt.started","timestamp":"2023-11-14T22:13:20.100Z","runId":"example-sharded-run","executionId":"shard-b-execution","testId":"checkout-case","name":"checks checkout","attemptId":"shard-b-execution-attempt-1","attempt":1}
-{"event":"attempt.finished","timestamp":"2023-11-14T22:13:20.800Z","runId":"example-sharded-run","executionId":"shard-b-execution","testId":"checkout-case","name":"checks checkout","attemptId":"shard-b-execution-attempt-1","attempt":1,"status":"passed","duration":700}
-{"event":"execution.finished","timestamp":"2023-11-14T22:13:20.800Z","runId":"example-sharded-run","executionId":"shard-b-execution","testId":"checkout-case","name":"checks checkout","attemptId":"shard-b-execution-attempt-1","attempt":1}
-{"event":"stream.finished","timestamp":"2023-11-14T22:13:20.800Z","runId":"example-sharded-run","stop":1700000000800}
+{"event":"stream.started","timestamp":"2026-12-19T22:13:20.100Z","runId":"example-sharded-run","streamVersion":"0.4.0","tool":{"name":"example-runner"},"environment":{"shardId":"shard-b"},"start":1797718400100}
+{"event":"attempt.started","timestamp":"2026-12-19T22:13:20.100Z","runId":"example-sharded-run","executionId":"shard-b-execution","testId":"checkout-case","name":"checks checkout","attemptId":"shard-b-execution-attempt-1","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T22:13:20.800Z","runId":"example-sharded-run","executionId":"shard-b-execution","testId":"checkout-case","name":"checks checkout","attemptId":"shard-b-execution-attempt-1","attempt":1,"status":"passed","duration":700}
+{"event":"execution.finished","timestamp":"2026-12-19T22:13:20.800Z","runId":"example-sharded-run","executionId":"shard-b-execution","testId":"checkout-case","name":"checks checkout","attemptId":"shard-b-execution-attempt-1","attempt":1}
+{"event":"stream.finished","timestamp":"2026-12-19T22:13:20.800Z","runId":"example-sharded-run","stop":1797718400800}

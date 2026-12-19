@@ -2106,11 +2106,11 @@ Adapted from [CTRF Minimal CTRF document](ctrf.md#d1-minimal-ctrf-document). The
 [Standalone stream](../examples/stream/basic.jsonl).
 
 ```jsonl title="Minimal Stream"
-{"event":"stream.started","timestamp":"2023-11-14T22:13:20.000Z","streamVersion":"0.4.0","tool":{"name":"example-runner"},"start":1700000000000}
-{"event":"attempt.started","timestamp":"2023-11-14T22:13:20.000Z","executionId":"example-execution-1","name":"example test","attemptId":"example-execution-1-attempt-1","attempt":1}
-{"event":"attempt.finished","timestamp":"2023-11-14T22:13:21.000Z","executionId":"example-execution-1","name":"example test","attemptId":"example-execution-1-attempt-1","attempt":1,"status":"passed","duration":1000}
-{"event":"execution.finished","timestamp":"2023-11-14T22:13:21.000Z","executionId":"example-execution-1","name":"example test","attemptId":"example-execution-1-attempt-1","attempt":1}
-{"event":"stream.finished","timestamp":"2023-11-14T22:13:21.000Z","stop":1700000001000}
+{"event":"stream.started","timestamp":"2026-12-19T22:13:20.000Z","streamVersion":"0.4.0","tool":{"name":"example-runner"},"start":1797718400000}
+{"event":"attempt.started","timestamp":"2026-12-19T22:13:20.000Z","executionId":"example-execution-1","name":"example test","attemptId":"example-execution-1-attempt-1","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T22:13:21.000Z","executionId":"example-execution-1","name":"example test","attemptId":"example-execution-1-attempt-1","attempt":1,"status":"passed","duration":1000}
+{"event":"execution.finished","timestamp":"2026-12-19T22:13:21.000Z","executionId":"example-execution-1","name":"example test","attemptId":"example-execution-1-attempt-1","attempt":1}
+{"event":"stream.finished","timestamp":"2026-12-19T22:13:21.000Z","stop":1797718401000}
 ```
 
 ### B.2. Retries and Run Errors
@@ -2120,19 +2120,19 @@ Adapted from [CTRF CTRF document with retries](ctrf.md#d2-ctrf-document-with-ret
 [Standalone stream](../examples/stream/retry.jsonl).
 
 ```jsonl title="Retries and Run Errors"
-{"event":"stream.started","timestamp":"2023-11-14T22:13:20.000Z","streamVersion":"0.4.0","tool":{"name":"example-runner","version":"2.1.0"},"start":1700000000000}
-{"event":"attempt.started","timestamp":"2023-11-14T22:13:20.000Z","executionId":"example-execution-1","name":"retries then passes","attemptId":"example-execution-1-attempt-1","attempt":1}
-{"event":"attempt.finished","timestamp":"2023-11-14T22:13:20.900Z","executionId":"example-execution-1","name":"retries then passes","attemptId":"example-execution-1-attempt-1","attempt":1,"status":"failed","duration":900,"message":"Service should be ready","assertionFailures":[{"expected":"ready","actual":"starting"}],"rawStatus":"FAIL"}
-{"event":"attempt.started","timestamp":"2023-11-14T22:13:20.900Z","executionId":"example-execution-1","name":"retries then passes","attemptId":"example-execution-1-attempt-2","attempt":2}
-{"event":"attempt.finished","timestamp":"2023-11-14T22:13:21.800Z","executionId":"example-execution-1","name":"retries then passes","attemptId":"example-execution-1-attempt-2","attempt":2,"status":"passed","duration":900,"rawStatus":"PASS"}
-{"event":"execution.finished","timestamp":"2023-11-14T22:13:21.800Z","executionId":"example-execution-1","name":"retries then passes","attemptId":"example-execution-1-attempt-2","attempt":2}
-{"event":"attempt.started","timestamp":"2023-11-14T22:13:21.800Z","executionId":"example-execution-2","name":"passes again when repeated","attemptId":"example-execution-2-attempt-1","attempt":1}
-{"event":"attempt.finished","timestamp":"2023-11-14T22:13:22.300Z","executionId":"example-execution-2","name":"passes again when repeated","attemptId":"example-execution-2-attempt-1","attempt":1,"status":"passed","duration":500,"rawStatus":"PASS"}
-{"event":"attempt.started","timestamp":"2023-11-14T22:13:22.300Z","executionId":"example-execution-2","name":"passes again when repeated","attemptId":"example-execution-2-attempt-2","attempt":2}
-{"event":"attempt.finished","timestamp":"2023-11-14T22:13:22.800Z","executionId":"example-execution-2","name":"passes again when repeated","attemptId":"example-execution-2-attempt-2","attempt":2,"status":"passed","duration":500,"rawStatus":"PASS"}
-{"event":"execution.finished","timestamp":"2023-11-14T22:13:22.800Z","executionId":"example-execution-2","name":"passes again when repeated","attemptId":"example-execution-2-attempt-2","attempt":2}
-{"event":"run.error","timestamp":"2023-11-14T22:13:22.800Z","errors":[{"message":"Shared teardown failed","trace":"Error: Database cleanup failed\n    at cleanup.js:24:5"}]}
-{"event":"stream.finished","timestamp":"2023-11-14T22:13:23.000Z","stop":1700000003000}
+{"event":"stream.started","timestamp":"2026-12-19T22:13:20.000Z","streamVersion":"0.4.0","tool":{"name":"example-runner","version":"2.1.0"},"start":1797718400000}
+{"event":"attempt.started","timestamp":"2026-12-19T22:13:20.000Z","executionId":"example-execution-1","name":"retries then passes","attemptId":"example-execution-1-attempt-1","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T22:13:20.900Z","executionId":"example-execution-1","name":"retries then passes","attemptId":"example-execution-1-attempt-1","attempt":1,"status":"failed","duration":900,"message":"Service should be ready","assertionFailures":[{"expected":"ready","actual":"starting"}],"rawStatus":"FAIL"}
+{"event":"attempt.started","timestamp":"2026-12-19T22:13:20.900Z","executionId":"example-execution-1","name":"retries then passes","attemptId":"example-execution-1-attempt-2","attempt":2}
+{"event":"attempt.finished","timestamp":"2026-12-19T22:13:21.800Z","executionId":"example-execution-1","name":"retries then passes","attemptId":"example-execution-1-attempt-2","attempt":2,"status":"passed","duration":900,"rawStatus":"PASS"}
+{"event":"execution.finished","timestamp":"2026-12-19T22:13:21.800Z","executionId":"example-execution-1","name":"retries then passes","attemptId":"example-execution-1-attempt-2","attempt":2}
+{"event":"attempt.started","timestamp":"2026-12-19T22:13:21.800Z","executionId":"example-execution-2","name":"passes again when repeated","attemptId":"example-execution-2-attempt-1","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T22:13:22.300Z","executionId":"example-execution-2","name":"passes again when repeated","attemptId":"example-execution-2-attempt-1","attempt":1,"status":"passed","duration":500,"rawStatus":"PASS"}
+{"event":"attempt.started","timestamp":"2026-12-19T22:13:22.300Z","executionId":"example-execution-2","name":"passes again when repeated","attemptId":"example-execution-2-attempt-2","attempt":2}
+{"event":"attempt.finished","timestamp":"2026-12-19T22:13:22.800Z","executionId":"example-execution-2","name":"passes again when repeated","attemptId":"example-execution-2-attempt-2","attempt":2,"status":"passed","duration":500,"rawStatus":"PASS"}
+{"event":"execution.finished","timestamp":"2026-12-19T22:13:22.800Z","executionId":"example-execution-2","name":"passes again when repeated","attemptId":"example-execution-2-attempt-2","attempt":2}
+{"event":"run.error","timestamp":"2026-12-19T22:13:22.800Z","errors":[{"message":"Shared teardown failed","trace":"Error: Database cleanup failed\n    at cleanup.js:24:5"}]}
+{"event":"stream.finished","timestamp":"2026-12-19T22:13:23.000Z","stop":1797718403000}
 ```
 
 ### B.3. Diagnostics
@@ -2142,14 +2142,14 @@ Adapted from [CTRF CTRF document with diagnostics](ctrf.md#d3-ctrf-document-with
 [Standalone stream](../examples/stream/diagnostics.jsonl).
 
 ```jsonl title="Diagnostics"
-{"event":"stream.started","timestamp":"2023-11-14T22:15:00.000Z","streamVersion":"0.4.0","tool":{"name":"example-runner","version":"3.0.0"},"start":1700000100000}
-{"event":"attempt.started","timestamp":"2023-11-14T22:15:00.000Z","executionId":"example-execution-1","name":"fails with diagnostics","attemptId":"example-execution-1-attempt-1","attempt":1}
-{"event":"attempt.output","timestamp":"2023-11-14T22:15:00.000Z","executionId":"example-execution-1","attemptId":"example-execution-1-attempt-1","attempt":1,"stdout":["Starting API test","Sending request to /health"]}
-{"event":"attempt.output","timestamp":"2023-11-14T22:15:00.000Z","executionId":"example-execution-1","attemptId":"example-execution-1-attempt-1","attempt":1,"stderr":["Received unexpected response"]}
-{"event":"attempt.finished","timestamp":"2023-11-14T22:15:02.500Z","executionId":"example-execution-1","name":"fails with diagnostics","attemptId":"example-execution-1-attempt-1","attempt":1,"status":"failed","duration":2500,"message":"Expected status code 200 but received 500","trace":"AssertionError: Expected 200\n    at api.test.js:42:13","assertionFailures":[{"expected":"200","actual":"500"}]}
-{"event":"attempt.attachment","timestamp":"2023-11-14T22:15:02.500Z","executionId":"example-execution-1","attemptId":"example-execution-1-attempt-1","attempt":1,"attachments":[{"name":"response-body.json","contentType":"application/json","path":"artifacts/response-body.json"},{"name":"server-log.txt","contentType":"text/plain","path":"artifacts/server-log.txt"}]}
-{"event":"execution.finished","timestamp":"2023-11-14T22:15:02.500Z","executionId":"example-execution-1","name":"fails with diagnostics","attemptId":"example-execution-1-attempt-1","attempt":1}
-{"event":"stream.finished","timestamp":"2023-11-14T22:15:02.500Z","stop":1700000102500}
+{"event":"stream.started","timestamp":"2026-12-19T22:15:00.000Z","streamVersion":"0.4.0","tool":{"name":"example-runner","version":"3.0.0"},"start":1797718500000}
+{"event":"attempt.started","timestamp":"2026-12-19T22:15:00.000Z","executionId":"example-execution-1","name":"fails with diagnostics","attemptId":"example-execution-1-attempt-1","attempt":1}
+{"event":"attempt.output","timestamp":"2026-12-19T22:15:00.000Z","executionId":"example-execution-1","attemptId":"example-execution-1-attempt-1","attempt":1,"stdout":["Starting API test","Sending request to /health"]}
+{"event":"attempt.output","timestamp":"2026-12-19T22:15:00.000Z","executionId":"example-execution-1","attemptId":"example-execution-1-attempt-1","attempt":1,"stderr":["Received unexpected response"]}
+{"event":"attempt.finished","timestamp":"2026-12-19T22:15:02.500Z","executionId":"example-execution-1","name":"fails with diagnostics","attemptId":"example-execution-1-attempt-1","attempt":1,"status":"failed","duration":2500,"message":"Expected status code 200 but received 500","trace":"AssertionError: Expected 200\n    at api.test.js:42:13","assertionFailures":[{"expected":"200","actual":"500"}]}
+{"event":"attempt.attachment","timestamp":"2026-12-19T22:15:02.500Z","executionId":"example-execution-1","attemptId":"example-execution-1-attempt-1","attempt":1,"attachments":[{"name":"response-body.json","contentType":"application/json","path":"artifacts/response-body.json"},{"name":"server-log.txt","contentType":"text/plain","path":"artifacts/server-log.txt"}]}
+{"event":"execution.finished","timestamp":"2026-12-19T22:15:02.500Z","executionId":"example-execution-1","name":"fails with diagnostics","attemptId":"example-execution-1-attempt-1","attempt":1}
+{"event":"stream.finished","timestamp":"2026-12-19T22:15:02.500Z","stop":1797718502500}
 ```
 
 ### B.4. Parameterized Test Cases
@@ -2159,16 +2159,16 @@ Adapted from [CTRF Parameterized test cases](ctrf.md#d7-parameterized-test-cases
 [Standalone stream](../examples/stream/parameterized.jsonl).
 
 ```jsonl title="Parameterized Test Cases"
-{"event":"stream.started","timestamp":"2023-11-14T22:13:20.000Z","streamVersion":"0.4.0","tool":{"name":"example-runner"},"start":1700000000000,"runId":"example-parameterized-run"}
-{"event":"execution.started","timestamp":"2023-11-14T22:13:20.000Z","executionId":"login-execution-alice","runId":"example-parameterized-run","testId":"login-case-alice","name":"login","parameters":{"username":"alice"}}
-{"event":"attempt.started","timestamp":"2023-11-14T22:13:20.000Z","executionId":"login-execution-alice","runId":"example-parameterized-run","testId":"login-case-alice","name":"login","attemptId":"login-execution-alice-attempt-1","attempt":1}
-{"event":"attempt.finished","timestamp":"2023-11-14T22:13:20.010Z","executionId":"login-execution-alice","runId":"example-parameterized-run","testId":"login-case-alice","name":"login","attemptId":"login-execution-alice-attempt-1","attempt":1,"status":"passed","duration":10}
-{"event":"execution.finished","timestamp":"2023-11-14T22:13:20.010Z","executionId":"login-execution-alice","runId":"example-parameterized-run","testId":"login-case-alice","name":"login","attemptId":"login-execution-alice-attempt-1","attempt":1}
-{"event":"execution.started","timestamp":"2023-11-14T22:13:20.010Z","executionId":"login-execution-bob","runId":"example-parameterized-run","testId":"login-case-bob","name":"login","parameters":{"username":"bob"}}
-{"event":"attempt.started","timestamp":"2023-11-14T22:13:20.010Z","executionId":"login-execution-bob","runId":"example-parameterized-run","testId":"login-case-bob","name":"login","attemptId":"login-execution-bob-attempt-1","attempt":1}
-{"event":"attempt.finished","timestamp":"2023-11-14T22:13:20.020Z","executionId":"login-execution-bob","runId":"example-parameterized-run","testId":"login-case-bob","name":"login","attemptId":"login-execution-bob-attempt-1","attempt":1,"status":"passed","duration":10}
-{"event":"execution.finished","timestamp":"2023-11-14T22:13:20.020Z","executionId":"login-execution-bob","runId":"example-parameterized-run","testId":"login-case-bob","name":"login","attemptId":"login-execution-bob-attempt-1","attempt":1}
-{"event":"stream.finished","timestamp":"2023-11-14T22:13:20.020Z","runId":"example-parameterized-run","stop":1700000000020}
+{"event":"stream.started","timestamp":"2026-12-19T22:13:20.000Z","streamVersion":"0.4.0","tool":{"name":"example-runner"},"start":1797718400000,"runId":"example-parameterized-run"}
+{"event":"execution.started","timestamp":"2026-12-19T22:13:20.000Z","executionId":"login-execution-alice","runId":"example-parameterized-run","testId":"login-case-alice","name":"login","parameters":{"username":"alice"}}
+{"event":"attempt.started","timestamp":"2026-12-19T22:13:20.000Z","executionId":"login-execution-alice","runId":"example-parameterized-run","testId":"login-case-alice","name":"login","attemptId":"login-execution-alice-attempt-1","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T22:13:20.010Z","executionId":"login-execution-alice","runId":"example-parameterized-run","testId":"login-case-alice","name":"login","attemptId":"login-execution-alice-attempt-1","attempt":1,"status":"passed","duration":10}
+{"event":"execution.finished","timestamp":"2026-12-19T22:13:20.010Z","executionId":"login-execution-alice","runId":"example-parameterized-run","testId":"login-case-alice","name":"login","attemptId":"login-execution-alice-attempt-1","attempt":1}
+{"event":"execution.started","timestamp":"2026-12-19T22:13:20.010Z","executionId":"login-execution-bob","runId":"example-parameterized-run","testId":"login-case-bob","name":"login","parameters":{"username":"bob"}}
+{"event":"attempt.started","timestamp":"2026-12-19T22:13:20.010Z","executionId":"login-execution-bob","runId":"example-parameterized-run","testId":"login-case-bob","name":"login","attemptId":"login-execution-bob-attempt-1","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T22:13:20.020Z","executionId":"login-execution-bob","runId":"example-parameterized-run","testId":"login-case-bob","name":"login","attemptId":"login-execution-bob-attempt-1","attempt":1,"status":"passed","duration":10}
+{"event":"execution.finished","timestamp":"2026-12-19T22:13:20.020Z","executionId":"login-execution-bob","runId":"example-parameterized-run","testId":"login-case-bob","name":"login","attemptId":"login-execution-bob-attempt-1","attempt":1}
+{"event":"stream.finished","timestamp":"2026-12-19T22:13:20.020Z","runId":"example-parameterized-run","stop":1797718400020}
 ```
 
 ### B.5. Repeated Test Executions
@@ -2178,14 +2178,14 @@ Two independent executions of the same test case use distinct `executionId` valu
 [Standalone stream](../examples/stream/repeated.jsonl).
 
 ```jsonl title="Repeated Test Executions"
-{"streamVersion":"0.4.0","event":"stream.started","timestamp":"2026-08-24T09:00:00.000Z","runId":"build-5678"}
-{"event":"attempt.started","timestamp":"2026-08-24T09:00:00.010Z","runId":"build-5678","testId":"test-checkout","executionId":"execution-checkout-1","name":"completes checkout","attemptId":"execution-checkout-1-attempt-1","attempt":1}
-{"event":"attempt.finished","timestamp":"2026-08-24T09:00:00.060Z","runId":"build-5678","testId":"test-checkout","executionId":"execution-checkout-1","name":"completes checkout","status":"failed","duration":50,"message":"Expected 200 but received 503","trace":"checkout.test.ts:42:17","attemptId":"execution-checkout-1-attempt-1","attempt":1}
-{"event":"attempt.started","timestamp":"2026-08-24T09:00:00.070Z","runId":"build-5678","testId":"test-checkout","executionId":"execution-checkout-2","name":"completes checkout","attemptId":"execution-checkout-2-attempt-1","attempt":1}
-{"event":"attempt.finished","timestamp":"2026-08-24T09:00:00.110Z","runId":"build-5678","testId":"test-checkout","executionId":"execution-checkout-2","name":"completes checkout","status":"passed","duration":40,"attemptId":"execution-checkout-2-attempt-1","attempt":1}
-{"event":"execution.finished","timestamp":"2026-08-24T09:00:00.060Z","executionId":"execution-checkout-1","attemptId":"execution-checkout-1-attempt-1","attempt":1,"name":"completes checkout","testId":"test-checkout","runId":"build-5678"}
-{"event":"execution.finished","timestamp":"2026-08-24T09:00:00.110Z","executionId":"execution-checkout-2","attemptId":"execution-checkout-2-attempt-1","attempt":1,"name":"completes checkout","testId":"test-checkout","runId":"build-5678"}
-{"event":"stream.finished","timestamp":"2026-08-24T09:00:00.120Z","runId":"build-5678"}
+{"streamVersion":"0.4.0","event":"stream.started","timestamp":"2026-12-19T19:00:00.000Z","runId":"build-5678"}
+{"event":"attempt.started","timestamp":"2026-12-19T19:00:00.010Z","runId":"build-5678","testId":"test-checkout","executionId":"execution-checkout-1","name":"completes checkout","attemptId":"execution-checkout-1-attempt-1","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T19:00:00.060Z","runId":"build-5678","testId":"test-checkout","executionId":"execution-checkout-1","name":"completes checkout","status":"failed","duration":50,"message":"Expected 200 but received 503","trace":"checkout.test.ts:42:17","attemptId":"execution-checkout-1-attempt-1","attempt":1}
+{"event":"attempt.started","timestamp":"2026-12-19T19:00:00.070Z","runId":"build-5678","testId":"test-checkout","executionId":"execution-checkout-2","name":"completes checkout","attemptId":"execution-checkout-2-attempt-1","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T19:00:00.110Z","runId":"build-5678","testId":"test-checkout","executionId":"execution-checkout-2","name":"completes checkout","status":"passed","duration":40,"attemptId":"execution-checkout-2-attempt-1","attempt":1}
+{"event":"execution.finished","timestamp":"2026-12-19T19:00:00.060Z","executionId":"execution-checkout-1","attemptId":"execution-checkout-1-attempt-1","attempt":1,"name":"completes checkout","testId":"test-checkout","runId":"build-5678"}
+{"event":"execution.finished","timestamp":"2026-12-19T19:00:00.110Z","executionId":"execution-checkout-2","attemptId":"execution-checkout-2-attempt-1","attempt":1,"name":"completes checkout","testId":"test-checkout","runId":"build-5678"}
+{"event":"stream.finished","timestamp":"2026-12-19T19:00:00.120Z","runId":"build-5678"}
 ```
 
 ### B.6. Parallel Execution
@@ -2195,14 +2195,14 @@ Two attempts overlap, and the second finishes first. One producer serializes the
 [Standalone stream](../examples/stream/parallel.jsonl).
 
 ```jsonl title="Parallel Execution"
-{"streamVersion":"0.4.0","event":"stream.started","timestamp":"2026-08-24T10:00:00.000Z","runId":"build-parallel-1"}
-{"event":"attempt.started","timestamp":"2026-08-24T10:00:00.010Z","runId":"build-parallel-1","testId":"test-search","executionId":"execution-search-1","name":"returns matching products","extra":{"acme.worker":{"id":"worker-1"}},"attemptId":"execution-search-1-attempt-1","attempt":1}
-{"event":"attempt.started","timestamp":"2026-08-24T10:00:00.012Z","runId":"build-parallel-1","testId":"test-basket","executionId":"execution-basket-1","name":"adds a product to the basket","extra":{"acme.worker":{"id":"worker-2"}},"attemptId":"execution-basket-1-attempt-1","attempt":1}
-{"event":"attempt.finished","timestamp":"2026-08-24T10:00:00.032Z","runId":"build-parallel-1","testId":"test-basket","executionId":"execution-basket-1","name":"adds a product to the basket","status":"passed","duration":20,"attemptId":"execution-basket-1-attempt-1","attempt":1}
-{"event":"attempt.finished","timestamp":"2026-08-24T10:00:00.055Z","runId":"build-parallel-1","testId":"test-search","executionId":"execution-search-1","name":"returns matching products","status":"passed","duration":45,"attemptId":"execution-search-1-attempt-1","attempt":1}
-{"event":"execution.finished","timestamp":"2026-08-24T10:00:00.032Z","executionId":"execution-basket-1","attemptId":"execution-basket-1-attempt-1","attempt":1,"name":"adds a product to the basket","testId":"test-basket","runId":"build-parallel-1"}
-{"event":"execution.finished","timestamp":"2026-08-24T10:00:00.055Z","executionId":"execution-search-1","attemptId":"execution-search-1-attempt-1","attempt":1,"name":"returns matching products","testId":"test-search","runId":"build-parallel-1"}
-{"event":"stream.finished","timestamp":"2026-08-24T10:00:00.060Z","runId":"build-parallel-1"}
+{"streamVersion":"0.4.0","event":"stream.started","timestamp":"2026-12-19T20:00:00.000Z","runId":"build-parallel-1"}
+{"event":"attempt.started","timestamp":"2026-12-19T20:00:00.010Z","runId":"build-parallel-1","testId":"test-search","executionId":"execution-search-1","name":"returns matching products","extra":{"acme.worker":{"id":"worker-1"}},"attemptId":"execution-search-1-attempt-1","attempt":1}
+{"event":"attempt.started","timestamp":"2026-12-19T20:00:00.012Z","runId":"build-parallel-1","testId":"test-basket","executionId":"execution-basket-1","name":"adds a product to the basket","extra":{"acme.worker":{"id":"worker-2"}},"attemptId":"execution-basket-1-attempt-1","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T20:00:00.032Z","runId":"build-parallel-1","testId":"test-basket","executionId":"execution-basket-1","name":"adds a product to the basket","status":"passed","duration":20,"attemptId":"execution-basket-1-attempt-1","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T20:00:00.055Z","runId":"build-parallel-1","testId":"test-search","executionId":"execution-search-1","name":"returns matching products","status":"passed","duration":45,"attemptId":"execution-search-1-attempt-1","attempt":1}
+{"event":"execution.finished","timestamp":"2026-12-19T20:00:00.032Z","executionId":"execution-basket-1","attemptId":"execution-basket-1-attempt-1","attempt":1,"name":"adds a product to the basket","testId":"test-basket","runId":"build-parallel-1"}
+{"event":"execution.finished","timestamp":"2026-12-19T20:00:00.055Z","executionId":"execution-search-1","attemptId":"execution-search-1-attempt-1","attempt":1,"name":"returns matching products","testId":"test-search","runId":"build-parallel-1"}
+{"event":"stream.finished","timestamp":"2026-12-19T20:00:00.060Z","runId":"build-parallel-1"}
 ```
 
 ### B.7. Outcome Without an Observed Start
@@ -2212,11 +2212,11 @@ An attempt outcome is reported without an observed start, then finalized. A sepa
 [Standalone stream](../examples/stream/outcome-only.jsonl).
 
 ```jsonl title="Outcome Without an Observed Start"
-{"streamVersion":"0.4.0","event":"stream.started","timestamp":"2026-08-24T11:00:00.000Z","runId":"build-outcome-1"}
-{"event":"attempt.finished","timestamp":"2026-08-24T11:00:00.025Z","runId":"build-outcome-1","testId":"test-database-setup","executionId":"execution-database-setup-1","name":"initializes the test database","status":"failed","duration":25,"message":"Database service was unavailable","stop":1787569200023,"start":1787569199998,"attemptId":"execution-database-setup-1-attempt-1","attempt":1,"assertionFailures":[{"message":"Expected response was unavailable","expected":"ready","actual":"unavailable","extra":{"acme.assertion":{"operator":"equals"}}}],"rawStatus":"FAIL","snippet":"expect(response.state).toBe(\"ready\")"}
-{"event":"execution.finished","timestamp":"2026-08-24T11:00:00.025Z","executionId":"execution-database-setup-1","attemptId":"execution-database-setup-1-attempt-1","attempt":1,"name":"initializes the test database","testId":"test-database-setup","runId":"build-outcome-1","line":12,"filePath":"tests/database.spec.ts"}
-{"event":"run.error","timestamp":"2026-08-24T11:00:00.030Z","runId":"build-outcome-1","errors":[{"message":"Shared teardown could not close the database connection","trace":"Error: connection remained open","extra":{"acme.phase":"teardown"}}]}
-{"event":"stream.finished","timestamp":"2026-08-24T11:00:00.030Z","runId":"build-outcome-1","stop":1787569200029,"start":1787569199990}
+{"streamVersion":"0.4.0","event":"stream.started","timestamp":"2026-12-19T21:00:00.000Z","runId":"build-outcome-1"}
+{"event":"attempt.finished","timestamp":"2026-12-19T21:00:00.025Z","runId":"build-outcome-1","testId":"test-database-setup","executionId":"execution-database-setup-1","name":"initializes the test database","status":"failed","duration":25,"message":"Database service was unavailable","stop":1797714000023,"start":1797713999998,"attemptId":"execution-database-setup-1-attempt-1","attempt":1,"assertionFailures":[{"message":"Expected response was unavailable","expected":"ready","actual":"unavailable","extra":{"acme.assertion":{"operator":"equals"}}}],"rawStatus":"FAIL","snippet":"expect(response.state).toBe(\"ready\")"}
+{"event":"execution.finished","timestamp":"2026-12-19T21:00:00.025Z","executionId":"execution-database-setup-1","attemptId":"execution-database-setup-1-attempt-1","attempt":1,"name":"initializes the test database","testId":"test-database-setup","runId":"build-outcome-1","line":12,"filePath":"tests/database.spec.ts"}
+{"event":"run.error","timestamp":"2026-12-19T21:00:00.030Z","runId":"build-outcome-1","errors":[{"message":"Shared teardown could not close the database connection","trace":"Error: connection remained open","extra":{"acme.phase":"teardown"}}]}
+{"event":"stream.finished","timestamp":"2026-12-19T21:00:00.030Z","runId":"build-outcome-1","stop":1797714000029,"start":1797713999990}
 ```
 
 ### B.8. Sharded Run
@@ -2228,11 +2228,11 @@ Two build agents produce separate streams for one logical run. They share a `run
 [Standalone stream](../examples/stream/shard-a.jsonl).
 
 ```jsonl title="Sharded Run - First Build Agent"
-{"event":"stream.started","timestamp":"2023-11-14T22:13:20.000Z","runId":"example-sharded-run","streamVersion":"0.4.0","tool":{"name":"example-runner"},"environment":{"shardId":"shard-a"},"start":1700000000000}
-{"event":"attempt.started","timestamp":"2023-11-14T22:13:20.000Z","runId":"example-sharded-run","executionId":"shard-a-execution","testId":"catalog-case","name":"checks catalog","attemptId":"shard-a-execution-attempt-1","attempt":1}
-{"event":"attempt.finished","timestamp":"2023-11-14T22:13:20.500Z","runId":"example-sharded-run","executionId":"shard-a-execution","testId":"catalog-case","name":"checks catalog","attemptId":"shard-a-execution-attempt-1","attempt":1,"status":"passed","duration":500}
-{"event":"execution.finished","timestamp":"2023-11-14T22:13:20.500Z","runId":"example-sharded-run","executionId":"shard-a-execution","testId":"catalog-case","name":"checks catalog","attemptId":"shard-a-execution-attempt-1","attempt":1}
-{"event":"stream.finished","timestamp":"2023-11-14T22:13:20.500Z","runId":"example-sharded-run","stop":1700000000500}
+{"event":"stream.started","timestamp":"2026-12-19T22:13:20.000Z","runId":"example-sharded-run","streamVersion":"0.4.0","tool":{"name":"example-runner"},"environment":{"shardId":"shard-a"},"start":1797718400000}
+{"event":"attempt.started","timestamp":"2026-12-19T22:13:20.000Z","runId":"example-sharded-run","executionId":"shard-a-execution","testId":"catalog-case","name":"checks catalog","attemptId":"shard-a-execution-attempt-1","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T22:13:20.500Z","runId":"example-sharded-run","executionId":"shard-a-execution","testId":"catalog-case","name":"checks catalog","attemptId":"shard-a-execution-attempt-1","attempt":1,"status":"passed","duration":500}
+{"event":"execution.finished","timestamp":"2026-12-19T22:13:20.500Z","runId":"example-sharded-run","executionId":"shard-a-execution","testId":"catalog-case","name":"checks catalog","attemptId":"shard-a-execution-attempt-1","attempt":1}
+{"event":"stream.finished","timestamp":"2026-12-19T22:13:20.500Z","runId":"example-sharded-run","stop":1797718400500}
 ```
 
 #### B.8.2. Second Build Agent
@@ -2240,11 +2240,11 @@ Two build agents produce separate streams for one logical run. They share a `run
 [Standalone stream](../examples/stream/shard-b.jsonl).
 
 ```jsonl title="Sharded Run - Second Build Agent"
-{"event":"stream.started","timestamp":"2023-11-14T22:13:20.100Z","runId":"example-sharded-run","streamVersion":"0.4.0","tool":{"name":"example-runner"},"environment":{"shardId":"shard-b"},"start":1700000000100}
-{"event":"attempt.started","timestamp":"2023-11-14T22:13:20.100Z","runId":"example-sharded-run","executionId":"shard-b-execution","testId":"checkout-case","name":"checks checkout","attemptId":"shard-b-execution-attempt-1","attempt":1}
-{"event":"attempt.finished","timestamp":"2023-11-14T22:13:20.800Z","runId":"example-sharded-run","executionId":"shard-b-execution","testId":"checkout-case","name":"checks checkout","attemptId":"shard-b-execution-attempt-1","attempt":1,"status":"passed","duration":700}
-{"event":"execution.finished","timestamp":"2023-11-14T22:13:20.800Z","runId":"example-sharded-run","executionId":"shard-b-execution","testId":"checkout-case","name":"checks checkout","attemptId":"shard-b-execution-attempt-1","attempt":1}
-{"event":"stream.finished","timestamp":"2023-11-14T22:13:20.800Z","runId":"example-sharded-run","stop":1700000000800}
+{"event":"stream.started","timestamp":"2026-12-19T22:13:20.100Z","runId":"example-sharded-run","streamVersion":"0.4.0","tool":{"name":"example-runner"},"environment":{"shardId":"shard-b"},"start":1797718400100}
+{"event":"attempt.started","timestamp":"2026-12-19T22:13:20.100Z","runId":"example-sharded-run","executionId":"shard-b-execution","testId":"checkout-case","name":"checks checkout","attemptId":"shard-b-execution-attempt-1","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T22:13:20.800Z","runId":"example-sharded-run","executionId":"shard-b-execution","testId":"checkout-case","name":"checks checkout","attemptId":"shard-b-execution-attempt-1","attempt":1,"status":"passed","duration":700}
+{"event":"execution.finished","timestamp":"2026-12-19T22:13:20.800Z","runId":"example-sharded-run","executionId":"shard-b-execution","testId":"checkout-case","name":"checks checkout","attemptId":"shard-b-execution-attempt-1","attempt":1}
+{"event":"stream.finished","timestamp":"2026-12-19T22:13:20.800Z","runId":"example-sharded-run","stop":1797718400800}
 ```
 
 ### B.9. Interrupted Stream
@@ -2254,9 +2254,9 @@ One execution finishes before a second attempt is interrupted. There is no closi
 [Standalone stream](../examples/stream/interrupted.jsonl).
 
 ```jsonl title="Interrupted Stream"
-{"event":"stream.started","timestamp":"2023-11-14T22:13:20.000Z","streamVersion":"0.4.0","tool":{"name":"example-runner"},"start":1700000000000}
-{"event":"attempt.started","timestamp":"2023-11-14T22:13:20.000Z","executionId":"completed-execution","name":"finishes before interruption","attemptId":"completed-attempt","attempt":1}
-{"event":"attempt.finished","timestamp":"2023-11-14T22:13:20.500Z","executionId":"completed-execution","name":"finishes before interruption","attemptId":"completed-attempt","attempt":1,"status":"passed","duration":500}
-{"event":"execution.finished","timestamp":"2023-11-14T22:13:20.500Z","executionId":"completed-execution","name":"finishes before interruption","attemptId":"completed-attempt","attempt":1}
-{"event":"attempt.started","timestamp":"2023-11-14T22:13:20.500Z","executionId":"unfinished-execution","name":"running at interruption","attemptId":"unfinished-attempt","attempt":1}
+{"event":"stream.started","timestamp":"2026-12-19T22:13:20.000Z","streamVersion":"0.4.0","tool":{"name":"example-runner"},"start":1797718400000}
+{"event":"attempt.started","timestamp":"2026-12-19T22:13:20.000Z","executionId":"completed-execution","name":"finishes before interruption","attemptId":"completed-attempt","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T22:13:20.500Z","executionId":"completed-execution","name":"finishes before interruption","attemptId":"completed-attempt","attempt":1,"status":"passed","duration":500}
+{"event":"execution.finished","timestamp":"2026-12-19T22:13:20.500Z","executionId":"completed-execution","name":"finishes before interruption","attemptId":"completed-attempt","attempt":1}
+{"event":"attempt.started","timestamp":"2026-12-19T22:13:20.500Z","executionId":"unfinished-execution","name":"running at interruption","attemptId":"unfinished-attempt","attempt":1}
 ```
