@@ -181,7 +181,10 @@ A conforming CTRF Stream MUST satisfy both the record-level and stream-level req
 
 ### 5.1. JSON Lines Encoding
 
-A CTRF Stream uses the UTF-8 JSON Lines serialization defined below, with the `.jsonl` file extension. [JSON Lines] provides background on the format.
+A CTRF Stream uses the UTF-8 JSON Lines serialization defined below. Producers
+may deliver it through a file, standard output, or another mechanism. A CTRF
+Stream MUST contain only CTRF Stream event records. [JSON Lines] provides
+background on the format.
 
 - Each record MUST be one complete, syntactically valid JSON object as defined in [RFC8259], on one physical line.
 - Records MUST be separated by a line feed (`LF`, U+000A).
