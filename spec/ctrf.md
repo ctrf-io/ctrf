@@ -2366,11 +2366,11 @@ See Appendix D.8 for a merged report whose provenance references both retained s
 
 CTRF follows **Semantic Versioning**.
 
-Core and the [Stream companion](ctrf-stream.md) share one release version. Their
-documents and schemas remain separate; within a release, Core `specVersion` and
-Stream `streamVersion` MUST match. Changes to either contract produce a shared
-release, and compatibility assessment MUST consider both contracts. Stream first ships in the shared
-0.4.0 release.
+CTRF and [CTRF Stream](ctrf-stream.md) share one release version. Their documents
+and schemas remain separate. Within a release, `specVersion` in a CTRF report and
+`streamVersion` in a CTRF Stream MUST match. Changes to either contract produce
+a shared release, and compatibility assessment MUST consider both contracts.
+CTRF Stream first ships in the shared 0.4.0 release.
 
 This document defines CTRF version `0.4.0`.
 
@@ -4189,7 +4189,7 @@ The raw reports contain the attempts observed by each process. The retry process
 
 The merged report contains two test results, rather than the three entries obtained by concatenating the raw reports. Case B's final duration is 150 ms, with the earlier 200 ms attempt in history, rather than a summed duration of 350 ms. It is flaky because it passed after a failed attempt.
 
-These are alternative views of the same coordinated execution, not three independent runs. Ingesting both raw reports and their merged result as independent results would double-count the attempts. Core CTRF does not yet standardize artifact-selection or merge-completeness metadata; schema validity alone does not establish that all expected inputs were supplied.
+These are alternative views of the same coordinated execution, not three independent runs. Ingesting both raw reports and their merged result as independent results would double-count the attempts. CTRF does not yet standardize artifact-selection or merge-completeness metadata; schema validity alone does not establish that all expected inputs were supplied.
 
 Each block below matches its named standalone example.
 
