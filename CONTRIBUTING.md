@@ -108,7 +108,7 @@ Backward compatibility is a core CTRF principle.
 
 ## Versioning
 
-CTRF Core and CTRF Stream share one release version and follow **Semantic Versioning (SemVer 2.0.0)**. Compatibility assessment considers both contracts; see [the release policy](RELEASE.md).
+CTRF and CTRF Stream share one release version and follow **Semantic Versioning (SemVer 2.0.0)**. Compatibility assessment considers both contracts; see [the release policy](RELEASE.md).
 
 Versioning decisions are managed by the maintainer(s).
 
