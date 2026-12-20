@@ -45,7 +45,7 @@ The written specification defines the semantics and rules.
 
 ## CTRF Stream
 
-CTRF Stream is an optional companion to the final CTRF JSON report. It uses
+CTRF Stream is a companion to the final CTRF JSON report. It uses
 JSON Lines to describe test execution as it happens, before the final report
 is available. The companion specification is unreleased in 0.4.0.
 
