@@ -45,9 +45,8 @@ The written specification defines the semantics and rules.
 
 ## CTRF Stream
 
-CTRF Stream is a companion to the final CTRF JSON report. It uses
-JSON Lines to describe test execution as it happens, before the final report
-is available.
+CTRF Stream is a companion to the final CTRF report. It makes test progress
+visible before the final report is available.
 
 - [CTRF Stream specification](spec/ctrf-stream.md)
 - [CTRF Stream event schema](schema/ctrf-stream-event.schema.json)
@@ -99,7 +98,9 @@ Contributions and feedback are welcome.
 
 ## Repository Layout
 
-- Schema: [schema/ctrf.schema.json](schema/ctrf.schema.json)
-- Specification: [spec/ctrf.md](spec/ctrf.md)
-- Examples: [examples/](examples/)
-- Tests: [tests/](tests/)
+| | CTRF | CTRF Stream |
+| --- | --- | --- |
+| Specification | [spec/ctrf.md](spec/ctrf.md) | [spec/ctrf-stream.md](spec/ctrf-stream.md) |
+| Schema | [schema/ctrf.schema.json](schema/ctrf.schema.json) | [schema/ctrf-stream-event.schema.json](schema/ctrf-stream-event.schema.json) |
+| Examples | [examples/](examples/) | [examples/stream/](examples/stream/) |
+| Tests | [Normative tests](tests/normative/) and [reference tests](tests/ctrf.test.json) | [tests/stream/](tests/stream/) |
