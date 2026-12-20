@@ -48,9 +48,12 @@ The written specification defines the semantics and rules.
 CTRF Stream is a companion to the final CTRF report. It makes test progress
 visible before the final report is available.
 
-- [CTRF Stream specification](spec/ctrf-stream.md)
-- [CTRF Stream event schema](schema/ctrf-stream-event.schema.json)
-- [Example streams](examples/stream/)
+The event schema is defined in
+[`schema/ctrf-stream-event.schema.json`](schema/ctrf-stream-event.schema.json).
+It validates individual stream events.
+
+The specification is defined in [`spec/ctrf-stream.md`](spec/ctrf-stream.md).
+It defines event semantics and the rules for a complete stream.
 
 ## Versioning
 
