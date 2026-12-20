@@ -17,11 +17,7 @@
       "version": "3.5.0",
       "extra": {
         "myorg.ci": {
-          "plugins": [
-            "retry",
-            "screenshots",
-            "video"
-          ]
+          "plugins": ["retry", "screenshots", "video"]
         }
       }
     },
@@ -48,28 +44,16 @@
         "duration": 3500,
         "start": 1609459200000,
         "stop": 1609459203500,
-        "suite": [
-          "Authentication",
-          "Login"
-        ],
+        "suite": ["Authentication", "Login"],
         "type": "e2e",
-        "tags": [
-          "smoke",
-          "critical"
-        ],
+        "tags": ["smoke", "critical"],
         "labels": {
           "priority": "P1",
           "severity": 2,
           "automated": true,
           "externalId": 45678,
-          "owners": [
-            "qa",
-            "platform"
-          ],
-          "category": [
-            "smoke",
-            "staging"
-          ]
+          "owners": ["qa", "platform"],
+          "category": ["smoke", "staging"]
         },
         "filePath": "tests/auth/login.test.js",
         "browser": "chromium",
@@ -98,13 +82,9 @@
         "duration": 5200,
         "start": 1609459208700,
         "stop": 1609459213900,
-        "suite": [
-          "Checkout"
-        ],
+        "suite": ["Checkout"],
         "type": "e2e",
-        "tags": [
-          "smoke"
-        ],
+        "tags": ["smoke"],
         "labels": {
           "priority": "P2",
           "severity": 3,
@@ -161,14 +141,9 @@
         "duration": 8000,
         "start": 1609459213900,
         "stop": 1609459221900,
-        "suite": [
-          "Admin",
-          "Dashboard"
-        ],
+        "suite": ["Admin", "Dashboard"],
         "type": "e2e",
-        "tags": [
-          "regression"
-        ],
+        "tags": ["regression"],
         "labels": {
           "priority": "P3",
           "severity": 2,
