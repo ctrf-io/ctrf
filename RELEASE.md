@@ -4,7 +4,7 @@ CTRF is currently in pre-1.0 development.
 
 ## Versioning
 
-CTRF Core and CTRF Stream share one release version. The `specVersion` and
+CTRF and CTRF Stream share one release version. The `specVersion` and
 `streamVersion` declarations from a given release MUST match. Both use
 `MAJOR.MINOR.PATCH` version numbers.
 
@@ -40,7 +40,7 @@ does not publish the release; publication occurs when the version tag is pushed.
 
 ## Release contents
 
-The Core and Stream specifications, JSON Schemas, examples, conformance fixtures,
+The CTRF and CTRF Stream specifications, JSON Schemas, examples, conformance fixtures,
 and changelog are versioned together. A change to either contract creates a new
 shared release, even when the other contract has no behavioral changes.
 
@@ -52,7 +52,7 @@ For each release:
 - the embedded schemas match their standalone JSON Schemas byte-for-byte, and
   embedded Stream examples match their standalone JSON Lines files;
 - the changelog describes changes from the preceding release;
-- the verification record includes schema formatting and linting, Core example
+- the verification record includes schema formatting and linting, CTRF report example
   validation and reference/normative conformance suites, and Stream event-schema
   tests and per-record example validation.
 
