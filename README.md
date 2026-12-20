@@ -2,7 +2,8 @@
 
 **An open standard for test reporting.**
 
-CTRF provides a unified JSON format for test outcomes that works across all languages and frameworks.
+CTRF defines a JSON report for completed test runs and a JSON Lines stream for
+events as tests run. Both formats work across languages and frameworks.
 
 By standardizing the output of test execution, it enables results to be shared, validated, aggregated, and analyzed consistently across tools and platforms.
 
