@@ -1,0 +1,801 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CTRF Stream Event JSON Schema",
+  "description": "JSON Schema for one CTRF Stream JSON Lines event record",
+  "oneOf": [
+    {
+      "$ref": "#/definitions/streamStarted"
+    },
+    {
+      "$ref": "#/definitions/attemptStarted"
+    },
+    {
+      "$ref": "#/definitions/attemptFinished"
+    },
+    {
+      "$ref": "#/definitions/executionFinished"
+    },
+    {
+      "$ref": "#/definitions/streamFinished"
+    },
+    {
+      "$ref": "#/definitions/attemptOutput"
+    },
+    {
+      "$ref": "#/definitions/attemptAttachment"
+    },
+    {
+      "$ref": "#/definitions/executionStarted"
+    },
+    {
+      "$ref": "#/definitions/runError"
+    }
+  ],
+  "definitions": {
+    "streamStarted": {
+      "description": "Event record that opens a CTRF Stream",
+      "type": "object",
+      "required": [ "streamVersion", "event", "timestamp" ],
+      "properties": {
+        "tool": {
+          "description": "Tool or framework that produced the test results",
+          "type": "object",
+          "required": [ "name" ],
+          "properties": {
+            "name": {
+              "description": "Name of the testing tool or framework",
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "description": "Version of the testing tool",
+              "type": "string"
+            },
+            "extra": {
+              "description": "Extension point for arbitrary metadata",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
+        },
+        "streamVersion": {
+          "description": "CTRF Stream specification version in SemVer format (MAJOR.MINOR.PATCH)",
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "event": {
+          "description": "Event type",
+          "const": "stream.started"
+        },
+        "timestamp": {
+          "$ref": "#/definitions/timestamp"
+        },
+        "start": {
+          "description": "Run start time (milliseconds since Unix epoch)",
+          "type": "integer"
+        },
+        "environment": {
+          "$ref": "#/definitions/environment"
+        },
+        "runId": {
+          "$ref": "#/definitions/runIdentifier"
+        },
+        "extra": {
+          "$ref": "#/definitions/extra"
+        }
+      },
+      "additionalProperties": false
+    },
+    "attemptStarted": {
+      "description": "Event record indicating that an attempt of a test execution was observed to begin",
+      "type": "object",
+      "required": [ "event", "timestamp", "executionId", "name" ],
+      "properties": {
+        "event": {
+          "description": "Event type",
+          "const": "attempt.started"
+        },
+        "timestamp": {
+          "$ref": "#/definitions/timestamp"
+        },
+        "start": {
+          "description": "Attempt start time (milliseconds since Unix epoch)",
+          "type": "integer"
+        },
+        "runId": {
+          "$ref": "#/definitions/runIdentifier"
+        },
+        "testId": {
+          "$ref": "#/definitions/identifier"
+        },
+        "executionId": {
+          "$ref": "#/definitions/executionIdentifier"
+        },
+        "attempt": {
+          "description": "Original sequence number for this attempt (1 = initial execution)",
+          "type": "integer",
+          "minimum": 1
+        },
+        "attemptId": {
+          "$ref": "#/definitions/attemptIdentifier"
+        },
+        "name": {
+          "$ref": "#/definitions/name"
+        },
+        "extra": {
+          "$ref": "#/definitions/extra"
+        },
+        "threadId": {
+          "description": "Thread or worker that executed the test case",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "attemptFinished": {
+      "description": "Event record containing an observed attempt outcome",
+      "type": "object",
+      "required": [
+        "event",
+        "timestamp",
+        "executionId",
+        "name",
+        "status",
+        "duration"
+      ],
+      "properties": {
+        "event": {
+          "description": "Event type",
+          "const": "attempt.finished"
+        },
+        "timestamp": {
+          "$ref": "#/definitions/timestamp"
+        },
+        "start": {
+          "description": "Attempt start time (milliseconds since Unix epoch)",
+          "type": "integer"
+        },
+        "stop": {
+          "description": "Attempt end time (milliseconds since Unix epoch)",
+          "type": "integer"
+        },
+        "runId": {
+          "$ref": "#/definitions/runIdentifier"
+        },
+        "testId": {
+          "$ref": "#/definitions/identifier"
+        },
+        "executionId": {
+          "$ref": "#/definitions/executionIdentifier"
+        },
+        "attempt": {
+          "description": "Original sequence number for this attempt (1 = initial execution)",
+          "type": "integer",
+          "minimum": 1
+        },
+        "attemptId": {
+          "$ref": "#/definitions/attemptIdentifier"
+        },
+        "name": {
+          "$ref": "#/definitions/name"
+        },
+        "status": {
+          "description": "Outcome of this attempt",
+          "enum": [ "passed", "failed", "skipped", "pending", "other" ]
+        },
+        "duration": {
+          "description": "Attempt execution time (milliseconds)",
+          "type": "integer",
+          "minimum": 0
+        },
+        "message": {
+          "description": "Error or failure message for this attempt",
+          "type": "string"
+        },
+        "trace": {
+          "description": "Stack trace for this attempt",
+          "type": "string"
+        },
+        "extra": {
+          "$ref": "#/definitions/extra"
+        },
+        "assertionFailures": {
+          "description": "Assertion failures attributable to this attempt",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "Details of an individual assertion failure",
+            "type": "object",
+            "minProperties": 1,
+            "properties": {
+              "message": {
+                "description": "Message associated with this assertion failure",
+                "type": "string"
+              },
+              "trace": {
+                "description": "Stack trace associated with this assertion failure",
+                "type": "string"
+              },
+              "expected": {
+                "description": "String representation of the expected value",
+                "type": "string"
+              },
+              "actual": {
+                "description": "String representation of the actual value",
+                "type": "string"
+              },
+              "extra": {
+                "description": "Extension point for arbitrary metadata",
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "rawStatus": {
+          "description": "Original status from source tool before normalization",
+          "type": "string"
+        },
+        "snippet": {
+          "description": "Code snippet for this attempt",
+          "type": "string"
+        },
+        "threadId": {
+          "description": "Thread or worker that executed the test case",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "executionFinished": {
+      "description": "Finalizes an execution by referencing its completed final attempt",
+      "type": "object",
+      "required": [
+        "event",
+        "timestamp",
+        "executionId",
+        "attemptId",
+        "attempt",
+        "name"
+      ],
+      "properties": {
+        "event": {
+          "const": "execution.finished"
+        },
+        "timestamp": {
+          "$ref": "#/definitions/timestamp"
+        },
+        "executionId": {
+          "$ref": "#/definitions/executionIdentifier"
+        },
+        "attemptId": {
+          "$ref": "#/definitions/attemptIdentifier"
+        },
+        "attempt": {
+          "description": "Original sequence number for this attempt (1 = initial execution)",
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "$ref": "#/definitions/name"
+        },
+        "testId": {
+          "$ref": "#/definitions/identifier"
+        },
+        "runId": {
+          "$ref": "#/definitions/runIdentifier"
+        },
+        "extra": {
+          "$ref": "#/definitions/extra"
+        },
+        "description": {
+          "description": "Human-readable description of the test case",
+          "type": "string"
+        },
+        "suite": {
+          "description": "Suite hierarchy for the test case, from top-level to immediate parent",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "description": "Simple, keyless classifications used to categorize the test case",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "labels": {
+          "description": "Structured key-value metadata describing the test case. Values may be scalar primitives or non-empty arrays of primitive values",
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "type": {
+          "description": "Test case classification (e.g., 'unit', 'integration', 'e2e')",
+          "type": "string"
+        },
+        "parameters": {
+          "description": "Test parameters, input values, or contextual data relevant to the execution",
+          "type": "object"
+        },
+        "filePath": {
+          "description": "Path to the file defining this test case",
+          "type": "string"
+        },
+        "line": {
+          "description": "Line number of the test definition",
+          "type": "integer"
+        },
+        "browser": {
+          "description": "Browser used for browser-based tests",
+          "type": "string"
+        },
+        "device": {
+          "description": "Device or device profile used",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "streamFinished": {
+      "description": "Event record that closes a CTRF Stream",
+      "type": "object",
+      "required": [ "event", "timestamp" ],
+      "properties": {
+        "event": {
+          "description": "Event type",
+          "const": "stream.finished"
+        },
+        "timestamp": {
+          "$ref": "#/definitions/timestamp"
+        },
+        "start": {
+          "description": "Run start time (milliseconds since Unix epoch)",
+          "type": "integer"
+        },
+        "stop": {
+          "description": "Run end time (milliseconds since Unix epoch)",
+          "type": "integer"
+        },
+        "environment": {
+          "$ref": "#/definitions/environment"
+        },
+        "runId": {
+          "$ref": "#/definitions/runIdentifier"
+        },
+        "extra": {
+          "$ref": "#/definitions/extra"
+        }
+      },
+      "additionalProperties": false
+    },
+    "environment": {
+      "description": "Execution environment, system configuration, and build context",
+      "type": "object",
+      "properties": {
+        "reportName": {
+          "description": "Human-readable name for this report",
+          "type": "string"
+        },
+        "appName": {
+          "description": "Name of the application under test",
+          "type": "string"
+        },
+        "appVersion": {
+          "description": "Version of the application under test",
+          "type": "string"
+        },
+        "buildId": {
+          "description": "Unique identifier for the CI/CD build",
+          "type": "string"
+        },
+        "buildName": {
+          "description": "Name of the CI/CD build or pipeline",
+          "type": "string"
+        },
+        "buildNumber": {
+          "description": "Sequential build number",
+          "type": "integer"
+        },
+        "buildUrl": {
+          "description": "URL to the CI/CD build",
+          "type": "string"
+        },
+        "repositoryName": {
+          "description": "Name of the source code repository",
+          "type": "string"
+        },
+        "repositoryUrl": {
+          "description": "URL of the source code repository",
+          "type": "string"
+        },
+        "commit": {
+          "description": "Git commit SHA or VCS revision identifier",
+          "type": "string"
+        },
+        "branchName": {
+          "description": "Git branch or VCS branch name",
+          "type": "string"
+        },
+        "osPlatform": {
+          "description": "Operating system platform (e.g., 'linux', 'darwin', 'win32')",
+          "type": "string"
+        },
+        "osRelease": {
+          "description": "Operating system release version",
+          "type": "string"
+        },
+        "osVersion": {
+          "description": "Operating system version string",
+          "type": "string"
+        },
+        "testEnvironment": {
+          "description": "Logical test environment (e.g., 'staging', 'production')",
+          "type": "string"
+        },
+        "shardId": {
+          "description": "Shard or partition label identifying which part of a distributed run produced this document",
+          "type": "string",
+          "minLength": 1
+        },
+        "healthy": {
+          "description": "Indicates if the run is considered healthy",
+          "type": "boolean"
+        },
+        "extra": {
+          "description": "Extension point for arbitrary metadata",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "timestamp": {
+      "description": "Event observation time (RFC 3339)",
+      "type": "string",
+      "format": "date-time"
+    },
+    "runIdentifier": {
+      "description": "Identifier for the logical test run. Shared across coordinated module, shard and retry-process reports, including their merged report when produced",
+      "type": "string",
+      "minLength": 1
+    },
+    "extra": {
+      "description": "Extension point for arbitrary metadata",
+      "type": "object"
+    },
+    "identifier": {
+      "description": "Stable identifier for the test case across runs within the producer's documented scope",
+      "type": "string",
+      "minLength": 1
+    },
+    "executionIdentifier": {
+      "description": "Identifier for one execution lifecycle of a test case within a run, including coordinated retries. UUID recommended",
+      "type": "string",
+      "minLength": 1
+    },
+    "attemptIdentifier": {
+      "description": "Unique identifier for this individual attempt. UUID recommended",
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "description": "Name or title of the test case",
+      "type": "string",
+      "minLength": 1
+    },
+    "attemptOutput": {
+      "description": "Additional attempt output lines",
+      "type": "object",
+      "oneOf": [
+        {
+          "required": [ "stdout" ]
+        },
+        {
+          "required": [ "stderr" ]
+        }
+      ],
+      "required": [ "event", "timestamp", "executionId", "attemptId" ],
+      "properties": {
+        "event": {
+          "const": "attempt.output"
+        },
+        "timestamp": {
+          "$ref": "#/definitions/timestamp"
+        },
+        "executionId": {
+          "$ref": "#/definitions/executionIdentifier"
+        },
+        "attemptId": {
+          "$ref": "#/definitions/attemptIdentifier"
+        },
+        "attempt": {
+          "description": "Original sequence number for this attempt (1 = initial execution)",
+          "type": "integer",
+          "minimum": 1
+        },
+        "testId": {
+          "$ref": "#/definitions/identifier"
+        },
+        "runId": {
+          "$ref": "#/definitions/runIdentifier"
+        },
+        "extra": {
+          "$ref": "#/definitions/extra"
+        },
+        "stdout": {
+          "description": "Standard output from this attempt, one string per output line",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "stderr": {
+          "description": "Standard error from this attempt, one string per output line",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "attemptAttachment": {
+      "description": "Additional attempt attachment references",
+      "type": "object",
+      "required": [
+        "event",
+        "timestamp",
+        "executionId",
+        "attemptId",
+        "attachments"
+      ],
+      "properties": {
+        "event": {
+          "const": "attempt.attachment"
+        },
+        "timestamp": {
+          "$ref": "#/definitions/timestamp"
+        },
+        "executionId": {
+          "$ref": "#/definitions/executionIdentifier"
+        },
+        "attemptId": {
+          "$ref": "#/definitions/attemptIdentifier"
+        },
+        "attempt": {
+          "description": "Original sequence number for this attempt (1 = initial execution)",
+          "type": "integer",
+          "minimum": 1
+        },
+        "testId": {
+          "$ref": "#/definitions/identifier"
+        },
+        "runId": {
+          "$ref": "#/definitions/runIdentifier"
+        },
+        "extra": {
+          "$ref": "#/definitions/extra"
+        },
+        "attachments": {
+          "description": "Artifacts from this attempt",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "External file or resource reference",
+            "type": "object",
+            "required": [ "name", "contentType", "path" ],
+            "properties": {
+              "attachmentId": {
+                "description": "Unique identifier for this attachment reference instance. UUID recommended",
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "description": "Display name of the attachment",
+                "type": "string"
+              },
+              "contentType": {
+                "description": "MIME type of the attachment",
+                "type": "string"
+              },
+              "path": {
+                "description": "Opaque reference to the attachment (URL or file path)",
+                "type": "string"
+              },
+              "extra": {
+                "description": "Extension point for arbitrary metadata",
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "executionStarted": {
+      "description": "Opens an execution lifecycle and supplies shared test case metadata",
+      "type": "object",
+      "required": [ "event", "timestamp", "executionId", "name" ],
+      "properties": {
+        "event": {
+          "const": "execution.started"
+        },
+        "timestamp": {
+          "$ref": "#/definitions/timestamp"
+        },
+        "executionId": {
+          "$ref": "#/definitions/executionIdentifier"
+        },
+        "name": {
+          "$ref": "#/definitions/name"
+        },
+        "testId": {
+          "$ref": "#/definitions/identifier"
+        },
+        "runId": {
+          "$ref": "#/definitions/runIdentifier"
+        },
+        "extra": {
+          "$ref": "#/definitions/extra"
+        },
+        "description": {
+          "description": "Human-readable description of the test case",
+          "type": "string"
+        },
+        "suite": {
+          "description": "Suite hierarchy for the test case, from top-level to immediate parent",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "description": "Simple, keyless classifications used to categorize the test case",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "labels": {
+          "description": "Structured key-value metadata describing the test case. Values may be scalar primitives or non-empty arrays of primitive values",
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "type": {
+          "description": "Test case classification (e.g., 'unit', 'integration', 'e2e')",
+          "type": "string"
+        },
+        "parameters": {
+          "description": "Test parameters, input values, or contextual data relevant to the execution",
+          "type": "object"
+        },
+        "filePath": {
+          "description": "Path to the file defining this test case",
+          "type": "string"
+        },
+        "line": {
+          "description": "Line number of the test definition",
+          "type": "integer"
+        },
+        "browser": {
+          "description": "Browser used for browser-based tests",
+          "type": "string"
+        },
+        "device": {
+          "description": "Device or device profile used",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "runError": {
+      "description": "Run-level errors observed within this producer contribution",
+      "type": "object",
+      "required": [ "event", "timestamp", "errors" ],
+      "properties": {
+        "event": {
+          "const": "run.error"
+        },
+        "timestamp": {
+          "$ref": "#/definitions/timestamp"
+        },
+        "runId": {
+          "$ref": "#/definitions/runIdentifier"
+        },
+        "errors": {
+          "description": "Errors associated with the test run rather than an individual test result",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "Details of a global error",
+            "type": "object",
+            "minProperties": 1,
+            "properties": {
+              "message": {
+                "description": "Message associated with this global error",
+                "type": "string"
+              },
+              "trace": {
+                "description": "Stack trace associated with this global error",
+                "type": "string"
+              },
+              "extra": {
+                "description": "Extension point for arbitrary metadata",
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "extra": {
+          "$ref": "#/definitions/extra"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

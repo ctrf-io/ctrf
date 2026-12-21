@@ -4,6 +4,8 @@
 
 CTRF provides a unified JSON format for test outcomes that works across all languages and frameworks.
 
+A CTRF report captures the results of a completed test run. CTRF Stream reports events as tests run.
+
 By standardizing the output of test execution, it enables results to be shared, validated, aggregated, and analyzed consistently across tools and platforms.
 
 ## Project Status
@@ -40,6 +42,18 @@ The JSON Schema is normative and used for validation.
 The specification is defined in [`spec/ctrf.md`](spec/ctrf.md).
 
 The written specification defines the semantics and rules.
+
+## CTRF Stream
+
+CTRF Stream is a companion to the final CTRF report. It makes test progress
+visible before the final report is available.
+
+The event schema is defined in
+[`schema/ctrf-stream-event.schema.json`](schema/ctrf-stream-event.schema.json).
+It validates individual stream events.
+
+The specification is defined in [`spec/ctrf-stream.md`](spec/ctrf-stream.md).
+It defines event semantics and the rules for a complete stream.
 
 ## Versioning
 
@@ -87,7 +101,9 @@ Contributions and feedback are welcome.
 
 ## Repository Layout
 
-- Schema: [schema/ctrf.schema.json](schema/ctrf.schema.json)
-- Specification: [spec/ctrf.md](spec/ctrf.md)
-- Examples: [examples/](examples/)
-- Tests: [tests/](tests/)
+| | CTRF | CTRF Stream |
+| --- | --- | --- |
+| Specification | [spec/ctrf.md](spec/ctrf.md) | [spec/ctrf-stream.md](spec/ctrf-stream.md) |
+| Schema | [schema/ctrf.schema.json](schema/ctrf.schema.json) | [schema/ctrf-stream-event.schema.json](schema/ctrf-stream-event.schema.json) |
+| Examples | [examples/](examples/) | [examples/stream/](examples/stream/) |
+| Tests | [Normative tests](tests/normative/) and [reference tests](tests/ctrf.test.json) | [tests/stream/](tests/stream/) |

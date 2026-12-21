@@ -2,10 +2,11 @@
 
 ## Common Test Report Format
 
-**Version:** 0.3.0
+**Version:** 0.4.0
+
 (This version corresponds directly to the CTRF `specVersion` field.)
 
-**Date:** 2026-11-21
+**Date:** 2026-12-19
 
 **Status:** Working Draft
 
@@ -1671,6 +1672,16 @@ The outcome of this attempt.
 `status` MUST be present.  
 It MUST be one of the following values: `passed`, `failed`, `skipped`, `pending`, or `other`.
 
+### 11.3.1. `rawStatus`
+
+**Description:**
+The original status reported by the source tool before normalization, as defined
+for [Test.rawStatus](#916-rawstatus), for this earlier attempt.
+
+**Requirements:**
+`rawStatus` is OPTIONAL.
+If present, it MUST be a string. It does not replace the normalized `status`.
+
 ### 11.4. `duration`
 
 **Description:**  
@@ -2355,7 +2366,13 @@ See Appendix D.8 for a merged report whose provenance references both retained s
 
 CTRF follows **Semantic Versioning**.
 
-This document defines CTRF version `0.3.0`.
+CTRF and [CTRF Stream](ctrf-stream.md) share one release version. Their documents
+and schemas remain separate. Within a release, `specVersion` in a CTRF report and
+`streamVersion` in a CTRF Stream MUST match. Changes to either contract produce
+a shared release, and compatibility assessment MUST consider both contracts.
+CTRF Stream first ships in the shared 0.4.0 release.
+
+This document defines CTRF version `0.4.0`.
 
 Before CTRF `1.0.0`:
 
@@ -2842,6 +2859,10 @@ to this specification.
                         "pending",
                         "other"
                       ]
+                    },
+                    "rawStatus": {
+                      "description": "Original status from source tool before normalization",
+                      "type": "string"
                     },
                     "duration": {
                       "description": "Attempt execution time (milliseconds)",
@@ -3527,7 +3548,7 @@ It includes:
 ```json title="Minimal CTRF document"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "results": {
     "tool": {
       "name": "example-runner"
@@ -3569,7 +3590,7 @@ It includes:
 ```json title="CTRF document with retries"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "results": {
     "tool": {
       "name": "example-runner",
@@ -3598,6 +3619,7 @@ It includes:
             "attempt": 1,
             "status": "failed",
             "duration": 900,
+            "rawStatus": "FAIL",
             "message": "Service should be ready",
             "assertionFailures": [
               {
@@ -3638,7 +3660,7 @@ It includes:
 ```json title="CTRF document with diagnostics"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "results": {
     "tool": {
       "name": "example-runner",
@@ -3708,7 +3730,7 @@ It includes:
 ```json title="CTRF document with insights and baseline"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "reportId": "7c4e1c20-7c89-4f30-9b52-1f6f9d6b8f21",
   "results": {
     "tool": {
@@ -3813,7 +3835,7 @@ It includes:
 ```json title="Comprehensive CTRF document"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "reportId": "9d2c6a10-3f7a-4e22-9a8f-1a2b3c4d5e6f",
   "runId": "run-20251124-e2e-staging",
   "timestamp": "2025-11-24T12:00:00Z",
@@ -3877,6 +3899,7 @@ It includes:
             "attemptId": "f1e2d3c4-2222-4000-b000-000000000001",
             "status": "failed",
             "duration": 1500,
+            "rawStatus": "TIMED_OUT",
             "message": "Timeout waiting for response",
             "stdout": ["Submitting login form"],
             "stderr": ["Request timed out"],
@@ -4029,7 +4052,7 @@ The `ctrf.` and `ctrf/` namespace prefixes are reserved for CTRF-defined extensi
 ```json title="CTRF document with namespaced extra objects"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "extra": {
     "myorg.ci": {
       "pipeline": {
@@ -4111,7 +4134,7 @@ This example matches `examples/parameterized-cases.json`.
 ```json title="Parameterized test cases"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "runId": "example-parameterized-run",
   "results": {
     "tool": {
@@ -4166,7 +4189,7 @@ The raw reports contain the attempts observed by each process. The retry process
 
 The merged report contains two test results, rather than the three entries obtained by concatenating the raw reports. Case B's final duration is 150 ms, with the earlier 200 ms attempt in history, rather than a summed duration of 350 ms. It is flaky because it passed after a failed attempt.
 
-These are alternative views of the same coordinated execution, not three independent runs. Ingesting both raw reports and their merged result as independent results would double-count the attempts. Core CTRF does not yet standardize artifact-selection or merge-completeness metadata; schema validity alone does not establish that all expected inputs were supplied.
+These are alternative views of the same coordinated execution, not three independent runs. Ingesting both raw reports and their merged result as independent results would double-count the attempts. CTRF does not yet standardize artifact-selection or merge-completeness metadata; schema validity alone does not establish that all expected inputs were supplied.
 
 Each block below matches its named standalone example.
 
@@ -4175,7 +4198,7 @@ Each block below matches its named standalone example.
 ```json title="Initial process report"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "reportId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
   "runId": "coordinated-example-run",
   "results": {
@@ -4224,7 +4247,7 @@ Each block below matches its named standalone example.
 ```json title="Retry process report"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "reportId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
   "runId": "coordinated-example-run",
   "results": {
@@ -4262,7 +4285,7 @@ Each block below matches its named standalone example.
 ```json title="Merged coordinated retry report"
 {
   "reportFormat": "CTRF",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "reportId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
   "runId": "coordinated-example-run",
   "results": {

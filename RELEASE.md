@@ -4,13 +4,14 @@ CTRF is currently in pre-1.0 development.
 
 ## Versioning
 
-CTRF specification versions and the `specVersion` field use
+CTRF and CTRF Stream share one release version. The `specVersion` and
+`streamVersion` declarations from a given release MUST match. Both use
 `MAJOR.MINOR.PATCH` version numbers.
 
 Before `1.0.0`:
 
-- MINOR versions may add capabilities or introduce breaking contract changes.
-- PATCH versions preserve compatibility and contain compatible corrections or
+- MINOR versions may add capabilities or introduce breaking changes to either contract.
+- PATCH versions preserve compatibility for both contracts and contain compatible corrections or
   clarifications.
 - Breaking changes are identified in `CHANGELOG.md`, with migration guidance
   when producer or consumer action is required.
@@ -39,20 +40,21 @@ does not publish the release; publication occurs when the version tag is pushed.
 
 ## Release contents
 
-The specification, JSON Schema, examples, conformance fixtures, and changelog
-are versioned together.
+The CTRF and CTRF Stream specifications, JSON Schemas, examples, conformance fixtures,
+and changelog are versioned together. A change to either contract creates a new
+shared release, even when the other contract has no behavioral changes.
 
 For each release:
 
-- the specification header identifies the release version and date;
-- inline examples, standalone examples, and valid conformance fixtures use the
-  same `specVersion`;
-- `CHANGELOG.md` describes the changes from the preceding version; and
-- the schema embedded in `spec/ctrf.md` matches
-  `schema/ctrf.schema.json` byte-for-byte.
-
-Schema formatting and linting, example validation, and the reference and
-normative conformance suites form the release verification record.
+- both specification headers identify the shared release version and date;
+- inline and standalone examples and valid fixtures declare that release version
+  in `specVersion` or `streamVersion`, as applicable;
+- the embedded schemas match their standalone JSON Schemas byte-for-byte, and
+  embedded Stream examples match their standalone JSON Lines files;
+- the changelog describes changes from the preceding release;
+- the verification record includes schema formatting and linting, CTRF report example
+  validation and reference/normative conformance suites, and Stream event-schema
+  tests and per-record example validation.
 
 If the written specification and JSON Schema disagree, the written
 specification takes precedence and the inconsistency is corrected in a new

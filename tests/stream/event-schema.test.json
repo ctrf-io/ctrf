@@ -1,0 +1,2441 @@
+{
+  "target": "../../schema/ctrf-stream-event.schema.json",
+  "$comment": "CTRF Stream event structure tests. Serialization and record emission rules are defined separately in the specification.",
+  "tests": [
+    {
+      "description": "Valid stream.started event with run and extension metadata",
+      "valid": true,
+      "data": { "streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": { "acme.ci": { "worker": "worker-3" } } }
+    },
+    {
+      "description": "Valid attempt.started event",
+      "valid": true,
+      "data": { "event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": { "framework.event": "event-1" } }
+    },
+    {
+      "description": "Valid failed attempt.finished event with diagnostics",
+      "valid": true,
+      "data": { "event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": { "acme.flag": true, "acme.count": 1, "acme.none": null } }
+    },
+    {
+      "description": "Valid stream.finished event with run and extension metadata",
+      "valid": true,
+      "data": { "event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {} }
+    },
+    {
+      "description": "Event missing timestamp is invalid",
+      "valid": false,
+      "data": { "streamVersion": "0.4.0", "event": "stream.started" }
+    },
+    {
+      "description": "Unknown event type is invalid",
+      "valid": false,
+      "data": { "streamVersion": "0.4.0", "event": "run.started", "timestamp": "2026-08-24T09:00:00.000Z" }
+    },
+    {
+      "description": "Release version is not pinned to the current draft",
+      "valid": true,
+      "data": { "streamVersion": "0.1.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z" }
+    },
+    {
+      "description": "Test start without optional testId is valid",
+      "valid": true,
+      "data": { "event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "executionId": "execution-1", "name": "test" }
+    },
+    {
+      "description": "Test start missing executionId is invalid",
+      "valid": false,
+      "data": { "event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "testId": "test-1", "name": "test" }
+    },
+    {
+      "description": "Empty executionId is invalid",
+      "valid": false,
+      "data": { "event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "executionId": "", "name": "test" }
+    },
+    {
+      "description": "Empty optional testId is invalid",
+      "valid": false,
+      "data": { "event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "testId": "", "executionId": "execution-1", "name": "test" }
+    },
+    {
+      "description": "Test completion without optional testId is valid",
+      "valid": true,
+      "data": { "event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "executionId": "execution-1", "name": "test", "status": "passed", "duration": 10 }
+    },
+    {
+      "description": "Test completion missing executionId is invalid",
+      "valid": false,
+      "data": { "event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "testId": "test-1", "name": "test", "status": "passed", "duration": 10 }
+    },
+    {
+      "description": "Test completion missing duration is invalid",
+      "valid": false,
+      "data": { "event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "passed" }
+    },
+    {
+      "description": "Separate test.fail event is invalid",
+      "valid": false,
+      "data": { "event": "test.fail", "timestamp": "2026-08-24T09:00:00.020Z", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10 }
+    },
+    {
+      "description": "Sequence is outside the initial envelope",
+      "valid": false,
+      "data": { "streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "sequence": 1 }
+    },
+    {
+      "description": "Shard identity is outside the initial envelope",
+      "valid": false,
+      "data": { "streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "run-1", "shardId": "shard-1" }
+    },
+    {
+      "description": "Empty runId is invalid",
+      "valid": false,
+      "data": { "streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "" }
+    },
+    {
+      "description": "Non-object extra is invalid",
+      "valid": false,
+      "data": { "event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "executionId": "execution-1", "name": "test", "extra": "worker-3" }
+    },
+    {
+      "description": "Initial attempt number without attemptId is valid",
+      "valid": true,
+      "data": { "event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "testId": "test-1", "name": "test", "executionId": "execution-1", "attempt": 1 }
+    },
+    {
+      "description": "Negative attempt duration is invalid under CTRF attempt constraints",
+      "valid": false,
+      "data": { "event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "passed", "duration": -1 }
+    },
+    {
+      "description": "Zero attempt duration is valid",
+      "valid": true,
+      "data": { "event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "executionId": "execution-1", "name": "test", "status": "passed", "duration": 0 }
+    },
+    {
+      "description": "Non-integer duration is invalid",
+      "valid": false,
+      "data": { "event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "passed", "duration": 1.5 }
+    },
+    {
+      "description": "Epoch millisecond timestamp is invalid",
+      "valid": false,
+      "data": { "streamVersion": "0.4.0", "event": "stream.started", "timestamp": 1787562000000 }
+    },
+    {
+      "description": "Stream start missing streamVersion is invalid",
+      "valid": false,
+      "data": { "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z" }
+    },
+    {
+      "description": "Non-string streamVersion is invalid",
+      "valid": false,
+      "data": { "streamVersion": 0, "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z" }
+    },
+    {
+      "description": "streamVersion is forbidden on attempt.started",
+      "valid": false,
+      "data": { "streamVersion": "0.4.0", "event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": { "framework.event": "event-1" } }
+    },
+    {
+      "description": "streamVersion is forbidden on attempt.finished",
+      "valid": false,
+      "data": { "streamVersion": "0.4.0", "event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": { "acme.flag": true, "acme.count": 1, "acme.none": null } }
+    },
+    {
+      "description": "streamVersion is forbidden on stream.finished",
+      "valid": false,
+      "data": { "streamVersion": "0.4.0", "event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {} }
+    },
+    {
+      "description": "Valid attemptId on attempt.started",
+      "valid": true,
+      "data": { "event": "attempt.started", "timestamp": "2026-08-24T12:00:00.010Z", "executionId": "execution-checkout", "name": "completes checkout", "attemptId": "attempt-checkout-2" }
+    },
+    {
+      "description": "Empty attemptId on attempt.started",
+      "valid": false,
+      "data": { "event": "attempt.started", "timestamp": "2026-08-24T12:00:00.010Z", "executionId": "execution-checkout", "name": "completes checkout", "attemptId": "" }
+    },
+    {
+      "description": "Non-string attemptId on attempt.started",
+      "valid": false,
+      "data": { "event": "attempt.started", "timestamp": "2026-08-24T12:00:00.010Z", "executionId": "execution-checkout", "name": "completes checkout", "attemptId": 42 }
+    },
+    {
+      "description": "Valid attemptId on attempt.finished",
+      "valid": true,
+      "data": { "event": "attempt.finished", "timestamp": "2026-08-24T12:00:00.010Z", "executionId": "execution-checkout", "name": "completes checkout", "status": "passed", "duration": 40, "attemptId": "attempt-checkout-2" }
+    },
+    {
+      "description": "Empty attemptId on attempt.finished",
+      "valid": false,
+      "data": { "event": "attempt.finished", "timestamp": "2026-08-24T12:00:00.010Z", "executionId": "execution-checkout", "name": "completes checkout", "status": "passed", "duration": 40, "attemptId": "" }
+    },
+    {
+      "description": "Non-string attemptId on attempt.finished",
+      "valid": false,
+      "data": { "event": "attempt.finished", "timestamp": "2026-08-24T12:00:00.010Z", "executionId": "execution-checkout", "name": "completes checkout", "status": "passed", "duration": 40, "attemptId": 42 }
+    },
+    {
+      "description": "attemptId is forbidden on stream.started",
+      "valid": false,
+      "data": { "event": "stream.started", "timestamp": "2026-08-24T12:00:00.000Z", "attemptId": "attempt-checkout-1", "streamVersion": "0.4.0" }
+    },
+    {
+      "description": "attemptId is forbidden on stream.finished",
+      "valid": false,
+      "data": { "event": "stream.finished", "timestamp": "2026-08-24T12:00:00.000Z", "attemptId": "attempt-checkout-1" }
+    },
+    {
+      "description": "Opening tool: minimal",
+      "valid": true,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00Z", "tool": {"name": "playwright"}}
+    },
+    {
+      "description": "Opening tool: full",
+      "valid": true,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00Z", "tool": {"name": "playwright", "version": "1.56.0", "extra": {"acme.reporter": {"name": "example-stream-reporter"}}}}
+    },
+    {
+      "description": "Opening tool: empty optional values",
+      "valid": true,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00Z", "tool": {"name": "runner", "version": "", "extra": {}}}
+    },
+    {
+      "description": "Opening tool: missing name",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00Z", "tool": {}}
+    },
+    {
+      "description": "Opening tool: empty name",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00Z", "tool": {"name": ""}}
+    },
+    {
+      "description": "Opening tool: non-string name",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00Z", "tool": {"name": 42}}
+    },
+    {
+      "description": "Opening tool: non-string version",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00Z", "tool": {"name": "runner", "version": 1}}
+    },
+    {
+      "description": "Opening tool: non-object extra",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00Z", "tool": {"name": "runner", "extra": []}}
+    },
+    {
+      "description": "Opening tool: unknown property",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00Z", "tool": {"name": "runner", "vendor": "acme"}}
+    },
+    {
+      "description": "Opening tool: null",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00Z", "tool": null}
+    },
+    {
+      "description": "Opening tool: array",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00Z", "tool": []}
+    },
+    {
+      "description": "Opening tool: string",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00Z", "tool": "runner"}
+    },
+    {
+      "description": "Tool forbidden on attempt.started",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00Z", "tool": {"name": "runner"}, "executionId": "execution-1", "name": "case"}
+    },
+    {
+      "description": "Tool forbidden on attempt.finished",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00Z", "tool": {"name": "runner"}, "executionId": "execution-1", "name": "case", "status": "passed", "duration": 1}
+    },
+    {
+      "description": "Tool forbidden on stream.finished",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00Z", "tool": {"name": "runner"}}
+    },
+    {
+      "description": "stream.started start: epoch",
+      "valid": true,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "start": 0}
+    },
+    {
+      "description": "stream.started start: before epoch",
+      "valid": true,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "start": -1}
+    },
+    {
+      "description": "stream.started start: milliseconds",
+      "valid": true,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "start": 1796724000000}
+    },
+    {
+      "description": "stream.started start: fraction",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "start": 1.5}
+    },
+    {
+      "description": "stream.started start: date string",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "start": "2026-12-08T10:00:00Z"}
+    },
+    {
+      "description": "stream.started start: null",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "start": null}
+    },
+    {
+      "description": "stream.started start: boolean",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "start": true}
+    },
+    {
+      "description": "stop forbidden on stream.started",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "stop": 1}
+    },
+    {
+      "description": "attempt.started start: epoch",
+      "valid": true,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "start": 0}
+    },
+    {
+      "description": "attempt.started start: before epoch",
+      "valid": true,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "start": -1}
+    },
+    {
+      "description": "attempt.started start: milliseconds",
+      "valid": true,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "start": 1796724000000}
+    },
+    {
+      "description": "attempt.started start: fraction",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "start": 1.5}
+    },
+    {
+      "description": "attempt.started start: date string",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "start": "2026-12-08T10:00:00Z"}
+    },
+    {
+      "description": "attempt.started start: null",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "start": null}
+    },
+    {
+      "description": "attempt.started start: boolean",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "start": true}
+    },
+    {
+      "description": "stop forbidden on attempt.started",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "stop": 1}
+    },
+    {
+      "description": "attempt.finished start: epoch",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "start": 0}
+    },
+    {
+      "description": "attempt.finished start: before epoch",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "start": -1}
+    },
+    {
+      "description": "attempt.finished start: milliseconds",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "start": 1796724000000}
+    },
+    {
+      "description": "attempt.finished start: fraction",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "start": 1.5}
+    },
+    {
+      "description": "attempt.finished start: date string",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "start": "2026-12-08T10:00:00Z"}
+    },
+    {
+      "description": "attempt.finished start: null",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "start": null}
+    },
+    {
+      "description": "attempt.finished start: boolean",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "start": true}
+    },
+    {
+      "description": "attempt.finished stop: epoch",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "stop": 0}
+    },
+    {
+      "description": "attempt.finished stop: before epoch",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "stop": -1}
+    },
+    {
+      "description": "attempt.finished stop: milliseconds",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "stop": 1796724000000}
+    },
+    {
+      "description": "attempt.finished stop: fraction",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "stop": 1.5}
+    },
+    {
+      "description": "attempt.finished stop: date string",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "stop": "2026-12-08T10:00:00Z"}
+    },
+    {
+      "description": "attempt.finished stop: null",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "stop": null}
+    },
+    {
+      "description": "attempt.finished stop: boolean",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "stop": true}
+    },
+    {
+      "description": "stream.finished stop: epoch",
+      "valid": true,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "stop": 0}
+    },
+    {
+      "description": "stream.finished stop: before epoch",
+      "valid": true,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "stop": -1}
+    },
+    {
+      "description": "stream.finished stop: milliseconds",
+      "valid": true,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "stop": 1796724000000}
+    },
+    {
+      "description": "stream.finished stop: fraction",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "stop": 1.5}
+    },
+    {
+      "description": "stream.finished stop: date string",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "stop": "2026-12-08T10:00:00Z"}
+    },
+    {
+      "description": "stream.finished stop: null",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "stop": null}
+    },
+    {
+      "description": "stream.finished stop: boolean",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "stop": true}
+    },
+    {
+      "description": "start permitted on stream.finished",
+      "valid": true,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "start": 1}
+    },
+    {
+      "description": "independent elapsed duration",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 95, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "start": 1000, "stop": 1100}
+    },
+    {
+      "description": "clock reversal remains advisory",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 95, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "start": 1100, "stop": 1000}
+    },
+    {
+      "description": "attempt.started attempt: initial",
+      "valid": true,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "attempt": 1}
+    },
+    {
+      "description": "attempt.started attempt: retry",
+      "valid": true,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "attempt": 2}
+    },
+    {
+      "description": "attempt.started attempt: partial history",
+      "valid": true,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "attempt": 7}
+    },
+    {
+      "description": "attempt.started attempt: zero",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "attempt": 0}
+    },
+    {
+      "description": "attempt.started attempt: negative",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "attempt": -1}
+    },
+    {
+      "description": "attempt.started attempt: fraction",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "attempt": 1.5}
+    },
+    {
+      "description": "attempt.started attempt: string",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "attempt": "1"}
+    },
+    {
+      "description": "attempt.started attempt: boolean",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "attempt": true}
+    },
+    {
+      "description": "attempt.started attempt: null",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "attempt": null}
+    },
+    {
+      "description": "attempt.finished attempt: initial",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "attempt": 1}
+    },
+    {
+      "description": "attempt.finished attempt: retry",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "attempt": 2}
+    },
+    {
+      "description": "attempt.finished attempt: partial history",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "attempt": 7}
+    },
+    {
+      "description": "attempt.finished attempt: zero",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "attempt": 0}
+    },
+    {
+      "description": "attempt.finished attempt: negative",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "attempt": -1}
+    },
+    {
+      "description": "attempt.finished attempt: fraction",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "attempt": 1.5}
+    },
+    {
+      "description": "attempt.finished attempt: string",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "attempt": "1"}
+    },
+    {
+      "description": "attempt.finished attempt: boolean",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "attempt": true}
+    },
+    {
+      "description": "attempt.finished attempt: null",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "attempt": null}
+    },
+    {
+      "description": "Attempt forbidden on stream.started",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "attempt": 1}
+    },
+    {
+      "description": "Attempt forbidden on stream.finished",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "attempt": 1}
+    },
+    {
+      "description": "Minimal execution finalization",
+      "valid": true,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case"}
+    },
+    {
+      "description": "Full execution finalization",
+      "valid": true,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "testId": "case-1", "runId": "run-1", "extra": {"acme.context": {"worker": 1}}}
+    },
+    {
+      "description": "Finalization missing event",
+      "valid": false,
+      "data": {"timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case"}
+    },
+    {
+      "description": "Finalization missing timestamp",
+      "valid": false,
+      "data": {"event": "execution.finished", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case"}
+    },
+    {
+      "description": "Finalization missing executionId",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "attemptId": "a2", "attempt": 2, "name": "case"}
+    },
+    {
+      "description": "Finalization missing attemptId",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attempt": 2, "name": "case"}
+    },
+    {
+      "description": "Finalization missing attempt",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "name": "case"}
+    },
+    {
+      "description": "Finalization missing name",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2}
+    },
+    {
+      "description": "Invalid finalization executionId: ''",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "", "attemptId": "a2", "attempt": 2, "name": "case"}
+    },
+    {
+      "description": "Invalid finalization executionId: 1",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": 1, "attemptId": "a2", "attempt": 2, "name": "case"}
+    },
+    {
+      "description": "Invalid finalization executionId: None",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": null, "attemptId": "a2", "attempt": 2, "name": "case"}
+    },
+    {
+      "description": "Invalid finalization attemptId: ''",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "", "attempt": 2, "name": "case"}
+    },
+    {
+      "description": "Invalid finalization attemptId: 1",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": 1, "attempt": 2, "name": "case"}
+    },
+    {
+      "description": "Invalid finalization attemptId: None",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": null, "attempt": 2, "name": "case"}
+    },
+    {
+      "description": "Invalid finalization name: ''",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": ""}
+    },
+    {
+      "description": "Invalid finalization name: 1",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": 1}
+    },
+    {
+      "description": "Invalid finalization name: None",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": null}
+    },
+    {
+      "description": "Invalid finalization attempt: 0",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 0, "name": "case"}
+    },
+    {
+      "description": "Invalid finalization attempt: -1",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": -1, "name": "case"}
+    },
+    {
+      "description": "Invalid finalization attempt: 1.5",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 1.5, "name": "case"}
+    },
+    {
+      "description": "Invalid finalization attempt: '2'",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": "2", "name": "case"}
+    },
+    {
+      "description": "Invalid finalization attempt: True",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": true, "name": "case"}
+    },
+    {
+      "description": "Invalid finalization attempt: None",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": null, "name": "case"}
+    },
+    {
+      "description": "Invalid finalization testId: ''",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "testId": ""}
+    },
+    {
+      "description": "Invalid finalization testId: 1",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "testId": 1}
+    },
+    {
+      "description": "Invalid finalization runId: ''",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "runId": ""}
+    },
+    {
+      "description": "Invalid finalization runId: 1",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "runId": 1}
+    },
+    {
+      "description": "Invalid finalization extra: None",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "extra": null}
+    },
+    {
+      "description": "Invalid finalization extra: []",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "extra": []}
+    },
+    {
+      "description": "Finalization forbids status",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "status": "passed"}
+    },
+    {
+      "description": "Finalization forbids duration",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "duration": 10}
+    },
+    {
+      "description": "Finalization forbids start",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "start": 1}
+    },
+    {
+      "description": "Finalization forbids stop",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "stop": 2}
+    },
+    {
+      "description": "Finalization forbids message",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "message": "error"}
+    },
+    {
+      "description": "Finalization forbids trace",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "trace": "trace"}
+    },
+    {
+      "description": "Finalization forbids streamVersion",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "streamVersion": "0.4.0"}
+    },
+    {
+      "description": "Finalization forbids tool",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "tool": {"name": "runner"}}
+    },
+    {
+      "description": "Finalization forbids unknown",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "unknown": 1}
+    },
+    {
+      "description": "Former test.started event name is rejected",
+      "valid": false,
+      "data": {"event": "test.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}}
+    },
+    {
+      "description": "Former test.finished event name is rejected",
+      "valid": false,
+      "data": {"event": "test.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}}
+    },
+    {
+      "description": "stream.started environment: empty",
+      "valid": true,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {}}
+    },
+    {
+      "description": "stream.started environment: full",
+      "valid": true,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"reportName": "value", "appName": "value", "appVersion": "value", "buildId": "value", "buildName": "value", "buildNumber": 1, "buildUrl": "value", "repositoryName": "value", "repositoryUrl": "value", "commit": "value", "branchName": "value", "osPlatform": "value", "osRelease": "value", "osVersion": "value", "testEnvironment": "value", "shardId": "value", "healthy": true, "extra": {"acme.data": null}}}
+    },
+    {
+      "description": "stream.started environment: null",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": null}
+    },
+    {
+      "description": "stream.started environment: array",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": []}
+    },
+    {
+      "description": "stream.started environment: unknown field",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"unknown": 1}}
+    },
+    {
+      "description": "stream.started environment: empty shard",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"shardId": ""}}
+    },
+    {
+      "description": "stream.started environment invalid reportName",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"reportName": null}}
+    },
+    {
+      "description": "stream.started environment invalid appName",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"appName": null}}
+    },
+    {
+      "description": "stream.started environment invalid appVersion",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"appVersion": null}}
+    },
+    {
+      "description": "stream.started environment invalid buildId",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"buildId": null}}
+    },
+    {
+      "description": "stream.started environment invalid buildName",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"buildName": null}}
+    },
+    {
+      "description": "stream.started environment invalid buildNumber",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"buildNumber": null}}
+    },
+    {
+      "description": "stream.started environment invalid buildUrl",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"buildUrl": null}}
+    },
+    {
+      "description": "stream.started environment invalid repositoryName",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"repositoryName": null}}
+    },
+    {
+      "description": "stream.started environment invalid repositoryUrl",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"repositoryUrl": null}}
+    },
+    {
+      "description": "stream.started environment invalid commit",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"commit": null}}
+    },
+    {
+      "description": "stream.started environment invalid branchName",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"branchName": null}}
+    },
+    {
+      "description": "stream.started environment invalid osPlatform",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"osPlatform": null}}
+    },
+    {
+      "description": "stream.started environment invalid osRelease",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"osRelease": null}}
+    },
+    {
+      "description": "stream.started environment invalid osVersion",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"osVersion": null}}
+    },
+    {
+      "description": "stream.started environment invalid testEnvironment",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"testEnvironment": null}}
+    },
+    {
+      "description": "stream.started environment invalid shardId",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"shardId": null}}
+    },
+    {
+      "description": "stream.started environment invalid healthy",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"healthy": null}}
+    },
+    {
+      "description": "stream.started environment invalid extra",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "environment": {"extra": null}}
+    },
+    {
+      "description": "stream.finished environment: empty",
+      "valid": true,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {}}
+    },
+    {
+      "description": "stream.finished environment: full",
+      "valid": true,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"reportName": "value", "appName": "value", "appVersion": "value", "buildId": "value", "buildName": "value", "buildNumber": 1, "buildUrl": "value", "repositoryName": "value", "repositoryUrl": "value", "commit": "value", "branchName": "value", "osPlatform": "value", "osRelease": "value", "osVersion": "value", "testEnvironment": "value", "shardId": "value", "healthy": true, "extra": {"acme.data": null}}}
+    },
+    {
+      "description": "stream.finished environment: null",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": null}
+    },
+    {
+      "description": "stream.finished environment: array",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": []}
+    },
+    {
+      "description": "stream.finished environment: unknown field",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"unknown": 1}}
+    },
+    {
+      "description": "stream.finished environment: empty shard",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"shardId": ""}}
+    },
+    {
+      "description": "stream.finished environment invalid reportName",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"reportName": null}}
+    },
+    {
+      "description": "stream.finished environment invalid appName",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"appName": null}}
+    },
+    {
+      "description": "stream.finished environment invalid appVersion",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"appVersion": null}}
+    },
+    {
+      "description": "stream.finished environment invalid buildId",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"buildId": null}}
+    },
+    {
+      "description": "stream.finished environment invalid buildName",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"buildName": null}}
+    },
+    {
+      "description": "stream.finished environment invalid buildNumber",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"buildNumber": null}}
+    },
+    {
+      "description": "stream.finished environment invalid buildUrl",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"buildUrl": null}}
+    },
+    {
+      "description": "stream.finished environment invalid repositoryName",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"repositoryName": null}}
+    },
+    {
+      "description": "stream.finished environment invalid repositoryUrl",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"repositoryUrl": null}}
+    },
+    {
+      "description": "stream.finished environment invalid commit",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"commit": null}}
+    },
+    {
+      "description": "stream.finished environment invalid branchName",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"branchName": null}}
+    },
+    {
+      "description": "stream.finished environment invalid osPlatform",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"osPlatform": null}}
+    },
+    {
+      "description": "stream.finished environment invalid osRelease",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"osRelease": null}}
+    },
+    {
+      "description": "stream.finished environment invalid osVersion",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"osVersion": null}}
+    },
+    {
+      "description": "stream.finished environment invalid testEnvironment",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"testEnvironment": null}}
+    },
+    {
+      "description": "stream.finished environment invalid shardId",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"shardId": null}}
+    },
+    {
+      "description": "stream.finished environment invalid healthy",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"healthy": null}}
+    },
+    {
+      "description": "stream.finished environment invalid extra",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "environment": {"extra": null}}
+    },
+    {
+      "description": "Environment forbidden on attempt.started",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "environment": {}}
+    },
+    {
+      "description": "Environment forbidden on attempt.finished",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "environment": {}}
+    },
+    {
+      "description": "Environment forbidden on execution.finished",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "environment": {}}
+    },
+    {
+      "description": "Valid attempt.output",
+      "valid": true,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"]}
+    },
+    {
+      "description": "attempt.output missing event",
+      "valid": false,
+      "data": {"timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"]}
+    },
+    {
+      "description": "attempt.output missing timestamp",
+      "valid": false,
+      "data": {"event": "attempt.output", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"]}
+    },
+    {
+      "description": "attempt.output missing executionId",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "attemptId": "a1", "stdout": ["one", "", "two"]}
+    },
+    {
+      "description": "attempt.output missing attemptId",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "stdout": ["one", "", "two"]}
+    },
+    {
+      "description": "attempt.output missing stdout",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1"}
+    },
+    {
+      "description": "attempt.output invalid executionId",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "", "attemptId": "a1", "stdout": ["one", "", "two"]}
+    },
+    {
+      "description": "attempt.output invalid attemptId",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "", "stdout": ["one", "", "two"]}
+    },
+    {
+      "description": "attempt.output invalid attempt",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "attempt": 0}
+    },
+    {
+      "description": "attempt.output invalid name",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "name": "case"}
+    },
+    {
+      "description": "attempt.output invalid status",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "status": "passed"}
+    },
+    {
+      "description": "attempt.output invalid source",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "source": "stdout"}
+    },
+    {
+      "description": "attempt.output invalid lines",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "lines": ["x"]}
+    },
+    {
+      "description": "attempt.output invalid environment",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "environment": {}}
+    },
+    {
+      "description": "Output stderr",
+      "valid": true,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stderr": ["error"]}
+    },
+    {
+      "description": "Output empty",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": []}
+    },
+    {
+      "description": "Output both",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["a"], "stderr": ["b"]}
+    },
+    {
+      "description": "Output non-string",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": [1]}
+    },
+    {
+      "description": "Output null",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": null}
+    },
+    {
+      "description": "Valid attempt.attachment",
+      "valid": true,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}]}
+    },
+    {
+      "description": "attempt.attachment missing event",
+      "valid": false,
+      "data": {"timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}]}
+    },
+    {
+      "description": "attempt.attachment missing timestamp",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}]}
+    },
+    {
+      "description": "attempt.attachment missing executionId",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}]}
+    },
+    {
+      "description": "attempt.attachment missing attemptId",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}]}
+    },
+    {
+      "description": "attempt.attachment missing attachments",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1"}
+    },
+    {
+      "description": "attempt.attachment invalid executionId",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}]}
+    },
+    {
+      "description": "attempt.attachment invalid attemptId",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}]}
+    },
+    {
+      "description": "attempt.attachment invalid attempt",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "attempt": 0}
+    },
+    {
+      "description": "attempt.attachment invalid name",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "name": "case"}
+    },
+    {
+      "description": "attempt.attachment invalid status",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "status": "passed"}
+    },
+    {
+      "description": "attempt.attachment invalid source",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "source": "stdout"}
+    },
+    {
+      "description": "attempt.attachment invalid lines",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "lines": ["x"]}
+    },
+    {
+      "description": "attempt.attachment invalid environment",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "environment": {}}
+    },
+    {
+      "description": "Attachment missing name",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"contentType": "image/png", "path": "https://example.test/shot.png"}]}
+    },
+    {
+      "description": "Attachment missing contentType",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "path": "https://example.test/shot.png"}]}
+    },
+    {
+      "description": "Attachment missing path",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png"}]}
+    },
+    {
+      "description": "Attachment empty",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": []}
+    },
+    {
+      "description": "Attachment null",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": null}
+    },
+    {
+      "description": "Attachment unknown",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "a", "contentType": "b", "path": "c", "url": "d"}]}
+    },
+    {
+      "description": "Attachment bad type",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "a", "contentType": "b", "path": 1}]}
+    },
+    {
+      "description": "Former discriminator rejected on stream.started",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "type": "stream.started"}
+    },
+    {
+      "description": "Mixed discriminator rejected on stream.started",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "type": "stream.started"}
+    },
+    {
+      "description": "Former discriminator rejected on attempt.started",
+      "valid": false,
+      "data": {"timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "type": "attempt.started"}
+    },
+    {
+      "description": "Mixed discriminator rejected on attempt.started",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "type": "attempt.started"}
+    },
+    {
+      "description": "Former discriminator rejected on attempt.finished",
+      "valid": false,
+      "data": {"timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "type": "attempt.finished"}
+    },
+    {
+      "description": "Mixed discriminator rejected on attempt.finished",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "type": "attempt.finished"}
+    },
+    {
+      "description": "Former discriminator rejected on execution.finished",
+      "valid": false,
+      "data": {"timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "type": "execution.finished"}
+    },
+    {
+      "description": "Execution classification type is distinct from event",
+      "valid": true,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "type": "execution.finished"}
+    },
+    {
+      "description": "Former discriminator rejected on stream.finished",
+      "valid": false,
+      "data": {"timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "type": "stream.finished"}
+    },
+    {
+      "description": "Mixed discriminator rejected on stream.finished",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "type": "stream.finished"}
+    },
+    {
+      "description": "Former discriminator rejected on attempt.output",
+      "valid": false,
+      "data": {"timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "type": "attempt.output"}
+    },
+    {
+      "description": "Mixed discriminator rejected on attempt.output",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "type": "attempt.output"}
+    },
+    {
+      "description": "Former discriminator rejected on attempt.attachment",
+      "valid": false,
+      "data": {"timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "type": "attempt.attachment"}
+    },
+    {
+      "description": "Mixed discriminator rejected on attempt.attachment",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "type": "attempt.attachment"}
+    },
+    {
+      "description": "execution.started metadata minimal",
+      "valid": true,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case"}
+    },
+    {
+      "description": "execution.started metadata full",
+      "valid": true,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "description": "case description", "suite": ["Auth", "Login"], "tags": ["smoke"], "labels": {"priority": ["high", 1, true]}, "type": "e2e", "parameters": {"nested": {"x": 1}}, "filePath": "tests/login.spec.ts"}
+    },
+    {
+      "description": "execution.started metadata empty allowed",
+      "valid": true,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "description": "", "tags": [], "labels": {}, "parameters": {}, "filePath": "", "type": ""}
+    },
+    {
+      "description": "execution.started metadata empty suite",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "suite": []}
+    },
+    {
+      "description": "execution.started metadata bad tags",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "tags": [1]}
+    },
+    {
+      "description": "execution.started metadata bad labels",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "labels": {"x": null}}
+    },
+    {
+      "description": "execution.started metadata bad label arrays",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "labels": {"x": []}}
+    },
+    {
+      "description": "execution.started metadata bad parameters",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "parameters": []}
+    },
+    {
+      "description": "execution.started null description",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "description": null}
+    },
+    {
+      "description": "execution.started null suite",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "suite": null}
+    },
+    {
+      "description": "execution.started null tags",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "tags": null}
+    },
+    {
+      "description": "execution.started null labels",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "labels": null}
+    },
+    {
+      "description": "execution.started null type",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "type": null}
+    },
+    {
+      "description": "execution.started null parameters",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "parameters": null}
+    },
+    {
+      "description": "execution.started null filePath",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "filePath": null}
+    },
+    {
+      "description": "Execution start missing event",
+      "valid": false,
+      "data": {"timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case"}
+    },
+    {
+      "description": "Execution start missing timestamp",
+      "valid": false,
+      "data": {"event": "execution.started", "executionId": "e1", "name": "case"}
+    },
+    {
+      "description": "Execution start missing executionId",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "name": "case"}
+    },
+    {
+      "description": "Execution start missing name",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1"}
+    },
+    {
+      "description": "Execution start forbids attempt",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attempt": 1}
+    },
+    {
+      "description": "Execution start forbids attemptId",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1"}
+    },
+    {
+      "description": "Execution start forbids status",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "status": "passed"}
+    },
+    {
+      "description": "Execution start forbids duration",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "duration": 1}
+    },
+    {
+      "description": "Execution start forbids stdout",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "stdout": ["x"]}
+    },
+    {
+      "description": "execution.finished metadata minimal",
+      "valid": true,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1}
+    },
+    {
+      "description": "execution.finished metadata full",
+      "valid": true,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1, "description": "case description", "suite": ["Auth", "Login"], "tags": ["smoke"], "labels": {"priority": ["high", 1, true]}, "type": "e2e", "parameters": {"nested": {"x": 1}}, "filePath": "tests/login.spec.ts"}
+    },
+    {
+      "description": "execution.finished metadata empty allowed",
+      "valid": true,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1, "description": "", "tags": [], "labels": {}, "parameters": {}, "filePath": "", "type": ""}
+    },
+    {
+      "description": "execution.finished metadata empty suite",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1, "suite": []}
+    },
+    {
+      "description": "execution.finished metadata bad tags",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1, "tags": [1]}
+    },
+    {
+      "description": "execution.finished metadata bad labels",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1, "labels": {"x": null}}
+    },
+    {
+      "description": "execution.finished metadata bad label arrays",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1, "labels": {"x": []}}
+    },
+    {
+      "description": "execution.finished metadata bad parameters",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1, "parameters": []}
+    },
+    {
+      "description": "execution.finished null description",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1, "description": null}
+    },
+    {
+      "description": "execution.finished null suite",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1, "suite": null}
+    },
+    {
+      "description": "execution.finished null tags",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1, "tags": null}
+    },
+    {
+      "description": "execution.finished null labels",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1, "labels": null}
+    },
+    {
+      "description": "execution.finished null type",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1, "type": null}
+    },
+    {
+      "description": "execution.finished null parameters",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1, "parameters": null}
+    },
+    {
+      "description": "execution.finished null filePath",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "attemptId": "a1", "attempt": 1, "filePath": null}
+    },
+    {
+      "description": "attempt.started rejects execution metadata description",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "description": "case description"}
+    },
+    {
+      "description": "attempt.started rejects execution metadata suite",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "suite": ["Auth", "Login"]}
+    },
+    {
+      "description": "attempt.started rejects execution metadata tags",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "tags": ["smoke"]}
+    },
+    {
+      "description": "attempt.started rejects execution metadata labels",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "labels": {"priority": ["high", 1, true]}}
+    },
+    {
+      "description": "attempt.started rejects execution metadata type",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "type": "e2e"}
+    },
+    {
+      "description": "attempt.started rejects execution metadata parameters",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "parameters": {"nested": {"x": 1}}}
+    },
+    {
+      "description": "attempt.started rejects execution metadata filePath",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "filePath": "tests/login.spec.ts"}
+    },
+    {
+      "description": "attempt.finished rejects execution metadata description",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "description": "case description"}
+    },
+    {
+      "description": "attempt.finished rejects execution metadata suite",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "suite": ["Auth", "Login"]}
+    },
+    {
+      "description": "attempt.finished rejects execution metadata tags",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "tags": ["smoke"]}
+    },
+    {
+      "description": "attempt.finished rejects execution metadata labels",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "labels": {"priority": ["high", 1, true]}}
+    },
+    {
+      "description": "attempt.finished rejects execution metadata type",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "type": "e2e"}
+    },
+    {
+      "description": "attempt.finished rejects execution metadata parameters",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "parameters": {"nested": {"x": 1}}}
+    },
+    {
+      "description": "attempt.finished rejects execution metadata filePath",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "filePath": "tests/login.spec.ts"}
+    },
+    {
+      "description": "attempt.output rejects execution metadata description",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "description": "case description"}
+    },
+    {
+      "description": "attempt.output rejects execution metadata suite",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "suite": ["Auth", "Login"]}
+    },
+    {
+      "description": "attempt.output rejects execution metadata tags",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "tags": ["smoke"]}
+    },
+    {
+      "description": "attempt.output rejects execution metadata labels",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "labels": {"priority": ["high", 1, true]}}
+    },
+    {
+      "description": "attempt.output rejects execution metadata type",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "type": "e2e"}
+    },
+    {
+      "description": "attempt.output rejects execution metadata parameters",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "parameters": {"nested": {"x": 1}}}
+    },
+    {
+      "description": "attempt.output rejects execution metadata filePath",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "filePath": "tests/login.spec.ts"}
+    },
+    {
+      "description": "attempt.attachment rejects execution metadata description",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "description": "case description"}
+    },
+    {
+      "description": "attempt.attachment rejects execution metadata suite",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "suite": ["Auth", "Login"]}
+    },
+    {
+      "description": "attempt.attachment rejects execution metadata tags",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "tags": ["smoke"]}
+    },
+    {
+      "description": "attempt.attachment rejects execution metadata labels",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "labels": {"priority": ["high", 1, true]}}
+    },
+    {
+      "description": "attempt.attachment rejects execution metadata type",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "type": "e2e"}
+    },
+    {
+      "description": "attempt.attachment rejects execution metadata parameters",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "parameters": {"nested": {"x": 1}}}
+    },
+    {
+      "description": "attempt.attachment rejects execution metadata filePath",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "filePath": "tests/login.spec.ts"}
+    },
+    {
+      "description": "Attempt diagnostics minimal assertion",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "assertionFailures": [{"message": "failure"}]}
+    },
+    {
+      "description": "Attempt diagnostics full assertion",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "assertionFailures": [{"message": "failure", "trace": "stack", "expected": "1", "actual": "2", "extra": {"acme.data": null}}], "rawStatus": "FAIL", "snippet": "assert value"}
+    },
+    {
+      "description": "Attempt diagnostics extra only assertion",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "assertionFailures": [{"extra": {}}]}
+    },
+    {
+      "description": "Attempt diagnostics empty assertion array",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "assertionFailures": []}
+    },
+    {
+      "description": "Attempt diagnostics empty assertion object",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "assertionFailures": [{}]}
+    },
+    {
+      "description": "Attempt diagnostics unknown assertion property",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "assertionFailures": [{"unknown": 1}]}
+    },
+    {
+      "description": "Attempt diagnostics numeric comparison",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "assertionFailures": [{"expected": 1}]}
+    },
+    {
+      "description": "Attempt diagnostics invalid assertion extra",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "assertionFailures": [{"extra": null}]}
+    },
+    {
+      "description": "Attempt rejects execution definition line: Attempt diagnostics negative line allowed",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "line": -1}
+    },
+    {
+      "description": "Attempt rejects execution definition line: Attempt diagnostics zero line allowed",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "line": 0}
+    },
+    {
+      "description": "Attempt diagnostics fraction line",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "line": 1.5}
+    },
+    {
+      "description": "Attempt diagnostics string line",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "line": "12"}
+    },
+    {
+      "description": "Attempt diagnostics empty strings",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "rawStatus": "", "snippet": ""}
+    },
+    {
+      "description": "Attempt diagnostics numeric rawStatus",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "rawStatus": 1}
+    },
+    {
+      "description": "Attempt diagnostics object snippet",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "snippet": {}}
+    },
+    {
+      "description": "Attempt diagnostics null assertionFailures",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "assertionFailures": null}
+    },
+    {
+      "description": "Attempt diagnostics null rawStatus",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "rawStatus": null}
+    },
+    {
+      "description": "Attempt diagnostics null line",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "line": null}
+    },
+    {
+      "description": "Attempt diagnostics null snippet",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "snippet": null}
+    },
+    {
+      "description": "stream.started rejects assertionFailures",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "assertionFailures": [{"message": "failure"}]}
+    },
+    {
+      "description": "stream.started rejects rawStatus",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "rawStatus": "FAIL"}
+    },
+    {
+      "description": "stream.started rejects line",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "line": 12}
+    },
+    {
+      "description": "stream.started rejects snippet",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "snippet": "assert value"}
+    },
+    {
+      "description": "stream.finished rejects assertionFailures",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "assertionFailures": [{"message": "failure"}]}
+    },
+    {
+      "description": "stream.finished rejects rawStatus",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "rawStatus": "FAIL"}
+    },
+    {
+      "description": "stream.finished rejects line",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "line": 12}
+    },
+    {
+      "description": "stream.finished rejects snippet",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "snippet": "assert value"}
+    },
+    {
+      "description": "execution.started rejects assertionFailures",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "assertionFailures": [{"message": "failure"}]}
+    },
+    {
+      "description": "execution.started rejects rawStatus",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "rawStatus": "FAIL"}
+    },
+    {
+      "description": "Execution boundary accepts definition line",
+      "valid": true,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "line": 12}
+    },
+    {
+      "description": "execution.started rejects snippet",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "snippet": "assert value"}
+    },
+    {
+      "description": "execution.finished rejects assertionFailures",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "assertionFailures": [{"message": "failure"}]}
+    },
+    {
+      "description": "execution.finished rejects rawStatus",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "rawStatus": "FAIL"}
+    },
+    {
+      "description": "Execution boundary accepts definition line",
+      "valid": true,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "line": 12}
+    },
+    {
+      "description": "execution.finished rejects snippet",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "snippet": "assert value"}
+    },
+    {
+      "description": "attempt.started rejects assertionFailures",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "assertionFailures": [{"message": "failure"}]}
+    },
+    {
+      "description": "attempt.started rejects rawStatus",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "rawStatus": "FAIL"}
+    },
+    {
+      "description": "attempt.started rejects line",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "line": 12}
+    },
+    {
+      "description": "attempt.started rejects snippet",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "snippet": "assert value"}
+    },
+    {
+      "description": "attempt.output rejects assertionFailures",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "assertionFailures": [{"message": "failure"}]}
+    },
+    {
+      "description": "attempt.output rejects rawStatus",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "rawStatus": "FAIL"}
+    },
+    {
+      "description": "attempt.output rejects line",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "line": 12}
+    },
+    {
+      "description": "attempt.output rejects snippet",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "snippet": "assert value"}
+    },
+    {
+      "description": "attempt.attachment rejects assertionFailures",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "assertionFailures": [{"message": "failure"}]}
+    },
+    {
+      "description": "attempt.attachment rejects rawStatus",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "rawStatus": "FAIL"}
+    },
+    {
+      "description": "attempt.attachment rejects line",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "line": 12}
+    },
+    {
+      "description": "attempt.attachment rejects snippet",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "snippet": "assert value"}
+    },
+    {
+      "description": "execution.started definition line positive",
+      "valid": true,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "line": 12}
+    },
+    {
+      "description": "execution.started definition line zero",
+      "valid": true,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "line": 0}
+    },
+    {
+      "description": "execution.started definition line negative",
+      "valid": true,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "line": -1}
+    },
+    {
+      "description": "execution.started definition line fraction",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "line": 1.5}
+    },
+    {
+      "description": "execution.started definition line string",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "line": "12"}
+    },
+    {
+      "description": "execution.started definition line null",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "line": null}
+    },
+    {
+      "description": "execution.started definition line boolean",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "line": true}
+    },
+    {
+      "description": "execution.finished definition line positive",
+      "valid": true,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "line": 12}
+    },
+    {
+      "description": "execution.finished definition line zero",
+      "valid": true,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "line": 0}
+    },
+    {
+      "description": "execution.finished definition line negative",
+      "valid": true,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "line": -1}
+    },
+    {
+      "description": "execution.finished definition line fraction",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "line": 1.5}
+    },
+    {
+      "description": "execution.finished definition line string",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "line": "12"}
+    },
+    {
+      "description": "execution.finished definition line null",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "line": null}
+    },
+    {
+      "description": "execution.finished definition line boolean",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "line": true}
+    },
+    {
+      "description": "execution.started browser value",
+      "valid": true,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "browser": "worker-or-config"}
+    },
+    {
+      "description": "execution.started browser empty",
+      "valid": true,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "browser": ""}
+    },
+    {
+      "description": "execution.started browser null",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "browser": null}
+    },
+    {
+      "description": "execution.started browser number",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "browser": 1}
+    },
+    {
+      "description": "execution.started browser object",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "browser": {}}
+    },
+    {
+      "description": "execution.started browser boolean",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "browser": true}
+    },
+    {
+      "description": "execution.started device value",
+      "valid": true,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "device": "worker-or-config"}
+    },
+    {
+      "description": "execution.started device empty",
+      "valid": true,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "device": ""}
+    },
+    {
+      "description": "execution.started device null",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "device": null}
+    },
+    {
+      "description": "execution.started device number",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "device": 1}
+    },
+    {
+      "description": "execution.started device object",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "device": {}}
+    },
+    {
+      "description": "execution.started device boolean",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "device": true}
+    },
+    {
+      "description": "execution.finished browser value",
+      "valid": true,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "browser": "worker-or-config"}
+    },
+    {
+      "description": "execution.finished browser empty",
+      "valid": true,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "browser": ""}
+    },
+    {
+      "description": "execution.finished browser null",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "browser": null}
+    },
+    {
+      "description": "execution.finished browser number",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "browser": 1}
+    },
+    {
+      "description": "execution.finished browser object",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "browser": {}}
+    },
+    {
+      "description": "execution.finished browser boolean",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "browser": true}
+    },
+    {
+      "description": "execution.finished device value",
+      "valid": true,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "device": "worker-or-config"}
+    },
+    {
+      "description": "execution.finished device empty",
+      "valid": true,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "device": ""}
+    },
+    {
+      "description": "execution.finished device null",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "device": null}
+    },
+    {
+      "description": "execution.finished device number",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "device": 1}
+    },
+    {
+      "description": "execution.finished device object",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "device": {}}
+    },
+    {
+      "description": "execution.finished device boolean",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "device": true}
+    },
+    {
+      "description": "attempt.started threadId value",
+      "valid": true,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "threadId": "worker-or-config"}
+    },
+    {
+      "description": "attempt.started threadId empty",
+      "valid": true,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "threadId": ""}
+    },
+    {
+      "description": "attempt.started threadId null",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "threadId": null}
+    },
+    {
+      "description": "attempt.started threadId number",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "threadId": 1}
+    },
+    {
+      "description": "attempt.started threadId object",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "threadId": {}}
+    },
+    {
+      "description": "attempt.started threadId boolean",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "threadId": true}
+    },
+    {
+      "description": "attempt.finished threadId value",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "threadId": "worker-or-config"}
+    },
+    {
+      "description": "attempt.finished threadId empty",
+      "valid": true,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "threadId": ""}
+    },
+    {
+      "description": "attempt.finished threadId null",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "threadId": null}
+    },
+    {
+      "description": "attempt.finished threadId number",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "threadId": 1}
+    },
+    {
+      "description": "attempt.finished threadId object",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "threadId": {}}
+    },
+    {
+      "description": "attempt.finished threadId boolean",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "threadId": true}
+    },
+    {
+      "description": "stream.started rejects browser",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "browser": "value"}
+    },
+    {
+      "description": "stream.started rejects device",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "device": "value"}
+    },
+    {
+      "description": "stream.started rejects threadId",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "threadId": "value"}
+    },
+    {
+      "description": "stream.finished rejects browser",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "browser": "value"}
+    },
+    {
+      "description": "stream.finished rejects device",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "device": "value"}
+    },
+    {
+      "description": "stream.finished rejects threadId",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "threadId": "value"}
+    },
+    {
+      "description": "execution.started rejects threadId",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "threadId": "value"}
+    },
+    {
+      "description": "execution.finished rejects threadId",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "threadId": "value"}
+    },
+    {
+      "description": "attempt.started rejects browser",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "browser": "value"}
+    },
+    {
+      "description": "attempt.started rejects device",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "device": "value"}
+    },
+    {
+      "description": "attempt.finished rejects browser",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "browser": "value"}
+    },
+    {
+      "description": "attempt.finished rejects device",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "device": "value"}
+    },
+    {
+      "description": "attempt.output rejects browser",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "browser": "value"}
+    },
+    {
+      "description": "attempt.output rejects device",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "device": "value"}
+    },
+    {
+      "description": "attempt.output rejects threadId",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "threadId": "value"}
+    },
+    {
+      "description": "attempt.attachment rejects browser",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "browser": "value"}
+    },
+    {
+      "description": "attempt.attachment rejects device",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "device": "value"}
+    },
+    {
+      "description": "attempt.attachment rejects threadId",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "threadId": "value"}
+    },
+    {
+      "description": "Run error minimal",
+      "valid": true,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"message": "setup failed"}]}
+    },
+    {
+      "description": "Run error full",
+      "valid": true,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"message": "setup failed", "trace": "stack", "extra": {"acme.source": "runner"}}, {"extra": {}}], "runId": "run-1", "extra": {"acme.event": 1}}
+    },
+    {
+      "description": "Run error empty array",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": []}
+    },
+    {
+      "description": "Run error null",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": null}
+    },
+    {
+      "description": "Run error object",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": {}}
+    },
+    {
+      "description": "Run error empty entry",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{}]}
+    },
+    {
+      "description": "Run error unknown entry",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"unknown": 1}]}
+    },
+    {
+      "description": "Run error numeric message",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"message": 1}]}
+    },
+    {
+      "description": "Run error null trace",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"trace": null}]}
+    },
+    {
+      "description": "Run error array extra",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"extra": []}]}
+    },
+    {
+      "description": "Run error empty message",
+      "valid": true,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"message": ""}]}
+    },
+    {
+      "description": "Run error missing event",
+      "valid": false,
+      "data": {"timestamp": "2026-12-09T10:00:00Z", "errors": [{"message": "setup failed"}]}
+    },
+    {
+      "description": "Run error missing timestamp",
+      "valid": false,
+      "data": {"event": "run.error", "errors": [{"message": "setup failed"}]}
+    },
+    {
+      "description": "Run error missing errors",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z"}
+    },
+    {
+      "description": "Run error invalid executionId",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"message": "setup failed"}], "executionId": "e1"}
+    },
+    {
+      "description": "Run error invalid attemptId",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"message": "setup failed"}], "attemptId": "a1"}
+    },
+    {
+      "description": "Run error invalid testId",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"message": "setup failed"}], "testId": "t1"}
+    },
+    {
+      "description": "Run error invalid name",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"message": "setup failed"}], "name": "case"}
+    },
+    {
+      "description": "Run error invalid status",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"message": "setup failed"}], "status": "failed"}
+    },
+    {
+      "description": "Run error invalid type",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"message": "setup failed"}], "type": "run.error"}
+    },
+    {
+      "description": "Run error invalid runId",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"message": "setup failed"}], "runId": ""}
+    },
+    {
+      "description": "Run error invalid unknown",
+      "valid": false,
+      "data": {"event": "run.error", "timestamp": "2026-12-09T10:00:00Z", "errors": [{"message": "setup failed"}], "unknown": 1}
+    },
+    {
+      "description": "stream.started rejects global errors",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z", "runId": "build-1234", "extra": {"acme.ci": {"worker": "worker-3"}}, "errors": [{"message": "setup failed"}]}
+    },
+    {
+      "description": "stream.finished rejects global errors",
+      "valid": false,
+      "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "runId": "build-1234", "extra": {}, "errors": [{"message": "setup failed"}]}
+    },
+    {
+      "description": "execution.started rejects global errors",
+      "valid": false,
+      "data": {"event": "execution.started", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "name": "case", "errors": [{"message": "setup failed"}]}
+    },
+    {
+      "description": "execution.finished rejects global errors",
+      "valid": false,
+      "data": {"event": "execution.finished", "timestamp": "2026-08-24T09:00:00Z", "executionId": "e1", "attemptId": "a2", "attempt": 2, "name": "case", "errors": [{"message": "setup failed"}]}
+    },
+    {
+      "description": "attempt.started rejects global errors",
+      "valid": false,
+      "data": {"event": "attempt.started", "timestamp": "2026-08-24T09:00:00.010Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "extra": {"framework.event": "event-1"}, "errors": [{"message": "setup failed"}]}
+    },
+    {
+      "description": "attempt.finished rejects global errors",
+      "valid": false,
+      "data": {"event": "attempt.finished", "timestamp": "2026-08-24T09:00:00.020Z", "runId": "build-1234", "testId": "test-1", "executionId": "execution-1", "name": "test", "status": "failed", "duration": 10, "message": "failed", "trace": "test.ts:1:1", "extra": {"acme.flag": true, "acme.count": 1, "acme.none": null}, "errors": [{"message": "setup failed"}]}
+    },
+    {
+      "description": "attempt.output rejects global errors",
+      "valid": false,
+      "data": {"event": "attempt.output", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "stdout": ["one", "", "two"], "errors": [{"message": "setup failed"}]}
+    },
+    {
+      "description": "attempt.attachment rejects global errors",
+      "valid": false,
+      "data": {"event": "attempt.attachment", "timestamp": "2026-12-09T10:00:00Z", "executionId": "e1", "attemptId": "a1", "attachments": [{"name": "shot", "contentType": "image/png", "path": "https://example.test/shot.png"}], "errors": [{"message": "setup failed"}]}
+    },
+    {
+      "description": "Core-compatible streamVersion 0.0.0 is valid",
+      "valid": true,
+      "data": {"streamVersion": "0.0.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-compatible streamVersion 1.2.3 is valid",
+      "valid": true,
+      "data": {"streamVersion": "1.2.3", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-compatible streamVersion 12.34.567 is valid",
+      "valid": true,
+      "data": {"streamVersion": "12.34.567", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-incompatible streamVersion \"\" is invalid",
+      "valid": false,
+      "data": {"streamVersion": "", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-incompatible streamVersion \"0.4\" is invalid",
+      "valid": false,
+      "data": {"streamVersion": "0.4", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-incompatible streamVersion \"0.4.0.1\" is invalid",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0.1", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-incompatible streamVersion \"v0.4.0\" is invalid",
+      "valid": false,
+      "data": {"streamVersion": "v0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-incompatible streamVersion \"1x2x3\" is invalid",
+      "valid": false,
+      "data": {"streamVersion": "1x2x3", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-incompatible streamVersion \"-1.0.0\" is invalid",
+      "valid": false,
+      "data": {"streamVersion": "-1.0.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-incompatible streamVersion \" 0.4.0\" is invalid",
+      "valid": false,
+      "data": {"streamVersion": " 0.4.0", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-incompatible streamVersion \"0.4.0 \" is invalid",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0 ", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-incompatible streamVersion \"0.4.0-rc.1\" is invalid",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0-rc.1", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-incompatible streamVersion \"0.4.0+build.1\" is invalid",
+      "valid": false,
+      "data": {"streamVersion": "0.4.0+build.1", "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-incompatible streamVersion null is invalid",
+      "valid": false,
+      "data": {"streamVersion": null, "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-incompatible streamVersion false is invalid",
+      "valid": false,
+      "data": {"streamVersion": false, "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-incompatible streamVersion [] is invalid",
+      "valid": false,
+      "data": {"streamVersion": [], "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {
+      "description": "Core-incompatible streamVersion {} is invalid",
+      "valid": false,
+      "data": {"streamVersion": {}, "event": "stream.started", "timestamp": "2026-08-24T09:00:00.000Z"}
+    },
+    {"description": "closing-only zero start", "valid": true, "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "start": 0}},
+    {"description": "closing execution start", "valid": true, "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "start": 1700000000000}},
+    {"description": "fractional closing start", "valid": false, "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "start": 0.5}},
+    {"description": "string closing start", "valid": false, "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "start": "0"}},
+    {"description": "null closing start", "valid": false, "data": {"event": "stream.finished", "timestamp": "2026-08-24T09:00:00.030Z", "start": null}}
+  ]
+}

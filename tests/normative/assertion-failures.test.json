@@ -7,7 +7,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -20,7 +20,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -33,7 +33,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -46,7 +46,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -59,7 +59,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -72,7 +72,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -85,7 +85,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -98,7 +98,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -111,7 +111,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -124,7 +124,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -137,7 +137,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -150,7 +150,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -163,7 +163,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -176,7 +176,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -189,7 +189,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -202,7 +202,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -215,7 +215,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -228,7 +228,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -241,7 +241,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -254,7 +254,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -267,7 +267,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -280,7 +280,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -293,7 +293,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -306,7 +306,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -319,7 +319,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -332,7 +332,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -345,7 +345,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -358,7 +358,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -371,7 +371,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -384,7 +384,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -397,7 +397,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -410,7 +410,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 0, "failed": 1, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10},
@@ -423,7 +423,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -436,7 +436,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -449,7 +449,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -462,7 +462,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -475,7 +475,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -488,7 +488,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -501,7 +501,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -514,7 +514,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -527,7 +527,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -540,7 +540,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -553,7 +553,7 @@
       "valid": true,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -566,7 +566,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -579,7 +579,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -592,7 +592,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -605,7 +605,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -618,7 +618,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -631,7 +631,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -644,7 +644,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -657,7 +657,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -670,7 +670,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -683,7 +683,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -696,7 +696,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -709,7 +709,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -722,7 +722,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -735,7 +735,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -748,7 +748,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -761,7 +761,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -774,7 +774,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -787,7 +787,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -800,7 +800,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -813,7 +813,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},
@@ -826,7 +826,7 @@
       "valid": false,
       "data": {
         "reportFormat": "CTRF",
-        "specVersion": "0.3.0",
+        "specVersion": "0.4.0",
         "results": {
           "tool": { "name": "runner" },
           "summary": {"tests": 1, "passed": 1, "failed": 0, "pending": 0, "skipped": 0, "other": 0, "start": 0, "stop": 10, "flaky": 1},

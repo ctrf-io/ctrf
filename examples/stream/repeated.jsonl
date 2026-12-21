@@ -1,0 +1,8 @@
+{"streamVersion":"0.4.0","event":"stream.started","timestamp":"2026-12-19T19:00:00.000Z","runId":"build-5678"}
+{"event":"attempt.started","timestamp":"2026-12-19T19:00:00.010Z","runId":"build-5678","testId":"test-checkout","executionId":"execution-checkout-1","name":"completes checkout","attemptId":"execution-checkout-1-attempt-1","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T19:00:00.060Z","runId":"build-5678","testId":"test-checkout","executionId":"execution-checkout-1","name":"completes checkout","status":"failed","duration":50,"message":"Expected 200 but received 503","trace":"checkout.test.ts:42:17","attemptId":"execution-checkout-1-attempt-1","attempt":1}
+{"event":"attempt.started","timestamp":"2026-12-19T19:00:00.070Z","runId":"build-5678","testId":"test-checkout","executionId":"execution-checkout-2","name":"completes checkout","attemptId":"execution-checkout-2-attempt-1","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T19:00:00.110Z","runId":"build-5678","testId":"test-checkout","executionId":"execution-checkout-2","name":"completes checkout","status":"passed","duration":40,"attemptId":"execution-checkout-2-attempt-1","attempt":1}
+{"event":"execution.finished","timestamp":"2026-12-19T19:00:00.060Z","executionId":"execution-checkout-1","attemptId":"execution-checkout-1-attempt-1","attempt":1,"name":"completes checkout","testId":"test-checkout","runId":"build-5678"}
+{"event":"execution.finished","timestamp":"2026-12-19T19:00:00.110Z","executionId":"execution-checkout-2","attemptId":"execution-checkout-2-attempt-1","attempt":1,"name":"completes checkout","testId":"test-checkout","runId":"build-5678"}
+{"event":"stream.finished","timestamp":"2026-12-19T19:00:00.120Z","runId":"build-5678"}

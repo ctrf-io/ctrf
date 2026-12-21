@@ -1,0 +1,347 @@
+{
+  "target": "../../schema/ctrf.schema.json",
+  "tests": [
+    {
+      "description": "Retry rawStatus source status",
+      "valid": true,
+      "data": {
+        "reportFormat": "CTRF",
+        "specVersion": "0.4.0",
+        "results": {
+          "tool": {
+            "name": "runner"
+          },
+          "summary": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 0,
+            "stop": 1
+          },
+          "tests": [
+            {
+              "name": "retry",
+              "status": "passed",
+              "duration": 1,
+              "retries": 1,
+              "retryAttempts": [
+                {
+                  "attempt": 1,
+                  "status": "failed",
+                  "rawStatus": "TIMED_OUT"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Retry rawStatus empty string",
+      "valid": true,
+      "data": {
+        "reportFormat": "CTRF",
+        "specVersion": "0.4.0",
+        "results": {
+          "tool": {
+            "name": "runner"
+          },
+          "summary": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 0,
+            "stop": 1
+          },
+          "tests": [
+            {
+              "name": "retry",
+              "status": "passed",
+              "duration": 1,
+              "retries": 1,
+              "retryAttempts": [
+                {
+                  "attempt": 1,
+                  "status": "failed",
+                  "rawStatus": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Retry rawStatus number",
+      "valid": false,
+      "data": {
+        "reportFormat": "CTRF",
+        "specVersion": "0.4.0",
+        "results": {
+          "tool": {
+            "name": "runner"
+          },
+          "summary": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 0,
+            "stop": 1
+          },
+          "tests": [
+            {
+              "name": "retry",
+              "status": "passed",
+              "duration": 1,
+              "retries": 1,
+              "retryAttempts": [
+                {
+                  "attempt": 1,
+                  "status": "failed",
+                  "rawStatus": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Retry rawStatus boolean",
+      "valid": false,
+      "data": {
+        "reportFormat": "CTRF",
+        "specVersion": "0.4.0",
+        "results": {
+          "tool": {
+            "name": "runner"
+          },
+          "summary": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 0,
+            "stop": 1
+          },
+          "tests": [
+            {
+              "name": "retry",
+              "status": "passed",
+              "duration": 1,
+              "retries": 1,
+              "retryAttempts": [
+                {
+                  "attempt": 1,
+                  "status": "failed",
+                  "rawStatus": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Retry rawStatus null",
+      "valid": false,
+      "data": {
+        "reportFormat": "CTRF",
+        "specVersion": "0.4.0",
+        "results": {
+          "tool": {
+            "name": "runner"
+          },
+          "summary": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 0,
+            "stop": 1
+          },
+          "tests": [
+            {
+              "name": "retry",
+              "status": "passed",
+              "duration": 1,
+              "retries": 1,
+              "retryAttempts": [
+                {
+                  "attempt": 1,
+                  "status": "failed",
+                  "rawStatus": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Retry rawStatus array",
+      "valid": false,
+      "data": {
+        "reportFormat": "CTRF",
+        "specVersion": "0.4.0",
+        "results": {
+          "tool": {
+            "name": "runner"
+          },
+          "summary": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 0,
+            "stop": 1
+          },
+          "tests": [
+            {
+              "name": "retry",
+              "status": "passed",
+              "duration": 1,
+              "retries": 1,
+              "retryAttempts": [
+                {
+                  "attempt": 1,
+                  "status": "failed",
+                  "rawStatus": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Retry rawStatus object",
+      "valid": false,
+      "data": {
+        "reportFormat": "CTRF",
+        "specVersion": "0.4.0",
+        "results": {
+          "tool": {
+            "name": "runner"
+          },
+          "summary": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 0,
+            "stop": 1
+          },
+          "tests": [
+            {
+              "name": "retry",
+              "status": "passed",
+              "duration": 1,
+              "retries": 1,
+              "retryAttempts": [
+                {
+                  "attempt": 1,
+                  "status": "failed",
+                  "rawStatus": {}
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Retry rawStatus may be omitted",
+      "valid": true,
+      "data": {
+        "reportFormat": "CTRF",
+        "specVersion": "0.4.0",
+        "results": {
+          "tool": {
+            "name": "runner"
+          },
+          "summary": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 0,
+            "stop": 1
+          },
+          "tests": [
+            {
+              "name": "retry",
+              "status": "passed",
+              "duration": 1,
+              "retries": 1,
+              "retryAttempts": [
+                {
+                  "attempt": 1,
+                  "status": "failed"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Retry unknown fields remain rejected",
+      "valid": false,
+      "data": {
+        "reportFormat": "CTRF",
+        "specVersion": "0.4.0",
+        "results": {
+          "tool": {
+            "name": "runner"
+          },
+          "summary": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 0,
+            "stop": 1
+          },
+          "tests": [
+            {
+              "name": "retry",
+              "status": "passed",
+              "duration": 1,
+              "retries": 1,
+              "retryAttempts": [
+                {
+                  "attempt": 1,
+                  "status": "failed",
+                  "rawStatus": "TIMED_OUT",
+                  "unrecognizedStatus": "oops"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

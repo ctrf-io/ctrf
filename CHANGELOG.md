@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-19
+
+### Added
+
+- Introduce [CTRF Stream](spec/ctrf-stream.md), a JSON Lines companion for observing
+  test attempts, retries, diagnostics and execution outcomes during a run. The
+  final CTRF report remains authoritative for completed results.
+- Add optional `retryAttempts[].rawStatus` to preserve the runner's original
+  status for earlier attempts. Omission and empty strings remain valid. Select
+  the 0.4.0 schema when using this field; earlier strict schemas reject it.
+
 ## [0.3.0] - 2026-11-21
 
 ### Added
@@ -116,7 +127,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   examples, and conformance tests
   ([#50](https://github.com/ctrf-io/ctrf/pull/50)).
 
-[Unreleased]: https://github.com/ctrf-io/ctrf/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/ctrf-io/ctrf/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/ctrf-io/ctrf/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/ctrf-io/ctrf/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/ctrf-io/ctrf/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ctrf-io/ctrf/compare/v0.0.4...v0.1.0

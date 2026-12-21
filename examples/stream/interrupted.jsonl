@@ -1,0 +1,5 @@
+{"event":"stream.started","timestamp":"2026-12-19T22:13:20.000Z","streamVersion":"0.4.0","tool":{"name":"example-runner"},"start":1797718400000}
+{"event":"attempt.started","timestamp":"2026-12-19T22:13:20.000Z","executionId":"completed-execution","name":"finishes before interruption","attemptId":"completed-attempt","attempt":1}
+{"event":"attempt.finished","timestamp":"2026-12-19T22:13:20.500Z","executionId":"completed-execution","name":"finishes before interruption","attemptId":"completed-attempt","attempt":1,"status":"passed","duration":500}
+{"event":"execution.finished","timestamp":"2026-12-19T22:13:20.500Z","executionId":"completed-execution","name":"finishes before interruption","attemptId":"completed-attempt","attempt":1}
+{"event":"attempt.started","timestamp":"2026-12-19T22:13:20.500Z","executionId":"unfinished-execution","name":"running at interruption","attemptId":"unfinished-attempt","attempt":1}

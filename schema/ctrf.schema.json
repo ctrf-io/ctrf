@@ -369,6 +369,10 @@
                         "other"
                       ]
                     },
+                    "rawStatus": {
+                      "description": "Original status from source tool before normalization",
+                      "type": "string"
+                    },
                     "duration": {
                       "description": "Attempt execution time (milliseconds)",
                       "type": "integer",

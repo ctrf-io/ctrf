@@ -62,17 +62,25 @@ When submitting a PR:
 - Avoid unnecessary complexity
 - Do not introduce breaking changes without discussion
 
-The written specification lives at:
+The written specifications live at:
 
 `spec/ctrf.md`
+
+`spec/ctrf-stream.md`
 
 ---
 
 ## Schema Guidelines
 
-The normative JSON Schema lives at:
+The normative JSON Schemas live at:
 
 `schema/ctrf.schema.json`
+
+`schema/ctrf-stream-event.schema.json`
+
+The CTRF schema validates complete reports. The CTRF Stream event schema validates
+one decoded JSON Lines event record at a time; serialization and cross-record
+requirements are defined in `spec/ctrf-stream.md`.
 
 Schema changes MUST:
 
@@ -100,7 +108,7 @@ Backward compatibility is a core CTRF principle.
 
 ## Versioning
 
-CTRF follows **Semantic Versioning (SemVer 2.0.0)**.
+CTRF and CTRF Stream share one release version and follow **Semantic Versioning (SemVer 2.0.0)**. Compatibility assessment considers both contracts; see [the release policy](RELEASE.md).
 
 Versioning decisions are managed by the maintainer(s).
 
@@ -146,9 +154,26 @@ jsonschema test tests/informative
 
 # Validate example documents
 jsonschema validate schema/ctrf.schema.json examples/*.json
+
+# Validate the CTRF Stream companion schema and event cases
+jsonschema fmt schema/ctrf-stream-event.schema.json --check
+jsonschema lint schema/ctrf-stream-event.schema.json --exclude top_level_examples
+jsonschema test tests/stream
+
+# Validate each JSON Lines example record against the Stream event schema
+for stream_file in examples/stream/*.jsonl; do
+  while IFS= read -r event_line || [ -n "$event_line" ]; do
+    printf '%s\n' "$event_line" |
+      jsonschema validate schema/ctrf-stream-event.schema.json /dev/stdin
+  done < "$stream_file"
+done
 ```
 
 The `--exclude top_level_examples` flag is used because CTRF maintains examples in the `examples/` directory rather than embedding them in the schema itself.
+
+Stream schema tests and example validation check individual event records.
+They do not establish cross-record lifecycle conformance. Embedded schemas and
+examples should be reviewed against their standalone copies when changed.
 
 ### Adding Tests for Changes
 
@@ -160,6 +185,7 @@ When contributing changes, you SHOULD add or update tests:
 | New enum value | Add test to `enum-constraints.test.json` |
 | New string constraint | Add test to `string-constraints.test.json` |
 | New example document | Add valid test to `valid-documents.test.json` |
+| New stream event or field | Update `tests/stream/event-schema.test.json` and the JSON Lines examples |
 | Bug fix | Add regression test demonstrating the fix |
 
 ---
